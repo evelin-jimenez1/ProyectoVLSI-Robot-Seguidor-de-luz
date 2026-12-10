@@ -1,6 +1,7 @@
 -- ============================================================================
 -- fsm_navegacion.vhd  |  HISTORIAL DE CAMBIOS
 -- [v1] 2026-12-03: SEGUIR: en las curvas la rueda interna sube de 40% a 60% para que las dos ruedas empujen.
+-- [v2] 2026-12-03: BUSCAR: duty de 60% a 80% porque con 60% los motores no arrancaban.
 -- ============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
@@ -97,8 +98,9 @@ begin
         case est_act is
             when ST_BUSCAR =>
                 dir_izq  <= '1'; dir_der  <= '0';
-                duty_izq <= std_logic_vector(to_unsigned(153, 8)); -- 60%
-                duty_der <= std_logic_vector(to_unsigned(153, 8));
+                -- [v2] BUSCAR: 60% -> 80% (153 -> 204); con 60% los motores no arrancaban
+                duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
+                duty_der <= std_logic_vector(to_unsigned(204, 8)); -- 80%
 
             when ST_SEGUIR =>
                 if luz(0) = '1' then -- Frente
