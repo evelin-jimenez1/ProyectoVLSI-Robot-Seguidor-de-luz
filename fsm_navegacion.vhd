@@ -5,6 +5,7 @@
 -- [v3] 2026-12-03: Impulso de arranque: 200 ms al 100% tras reset y cada cambio de estado, para vencer la friccion estatica.
 -- [v4] 2026-12-04: SEGUIR/BUSCAR: con luz lateral gira en su sitio hasta que el sensor frontal la ve; memoria del ultimo lado con luz.
 -- [v5] 2026-12-04: Giros de busqueda mas lentos (constante DUTY_GIRO_LUZ), META exige 0.5 s sostenidos (T_META_MS) e impulso de arranque solo tras reset/ESQUIVA/GIRO.
+-- [v6] 2026-12-04: DUTY_GIRO_LUZ de 153 a 180 (70%): punto medio entre potencia y velocidad de giro.
 -- ============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
@@ -37,7 +38,8 @@ architecture rtl of fsm_navegacion is
     constant ST_META    : std_logic_vector(3 downto 0) := "0101"; -- 5
 
     -- [v5] Ajustes faciles de calibrar
-    constant DUTY_GIRO_LUZ : natural := 153; -- giro buscando/siguiendo luz (0..255). Mas bajo = mas lento
+    constant DUTY_GIRO_LUZ : natural := 180; -- [v6] 153 -> 180 (70%): punto medio, con 153 no giraba por el peso
+    -- giro buscando/siguiendo luz (0..255). Mas bajo = mas lento
     constant T_META_MS     : natural := 500; -- ms que deben mantenerse luz frontal + obstaculo cerca para entrar a META
 
     signal est_act : std_logic_vector(3 downto 0) := ST_BUSCAR;
