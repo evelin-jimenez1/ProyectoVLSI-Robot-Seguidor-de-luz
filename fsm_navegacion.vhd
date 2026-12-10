@@ -2,6 +2,7 @@
 -- fsm_navegacion.vhd  |  HISTORIAL DE CAMBIOS
 -- [v1] 2026-12-03: SEGUIR: en las curvas la rueda interna sube de 40% a 60% para que las dos ruedas empujen.
 -- [v2] 2026-12-03: BUSCAR: duty de 60% a 80% porque con 60% los motores no arrancaban.
+-- [v3] 2026-12-03: Impulso de arranque: 200 ms al 100% tras reset y cada cambio de estado, para vencer la friccion estatica.
 -- ============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
@@ -35,7 +36,31 @@ architecture rtl of fsm_navegacion is
 
     signal est_act : std_logic_vector(3 downto 0) := ST_BUSCAR;
     signal ms_giro : integer range 0 to 1400 := 0;
+    -- [v3] Impulso de arranque: 200 ms a duty maximo tras cada cambio de estado
+    signal est_prev : std_logic_vector(3 downto 0) := "0000";
+    signal ms_kick  : integer range 0 to 255 := 0;
+    signal kick     : std_logic := '1';
 begin
+    -- [v3] Proceso que mide 200 ms desde el ultimo cambio de estado (o reset)
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                est_prev <= "0000";
+                ms_kick  <= 0;
+            else
+                est_prev <= est_act;
+                if est_act /= est_prev then
+                    ms_kick <= 0;
+                elsif (tick_ms = '1') and (ms_kick < 200) then
+                    ms_kick <= ms_kick + 1;
+                end if;
+            end if;
+        end if;
+    end process;
+
+    kick <= '1' when ms_kick < 200 else '0';
+
     process(clk)
         variable hay_luz    : boolean;
         variable hay_obs    : boolean;
@@ -88,7 +113,7 @@ begin
     wd_en  <= '1' when (est_act = ST_ESQUIVA) else '0';
     wd_clr <= '1' when (est_act /= ST_ESQUIVA) else '0';
 
-    process(est_act, luz, obs, ms_giro)
+    process(est_act, luz, obs, ms_giro, kick)
     begin
         dir_izq  <= '1';
         dir_der  <= '1';
@@ -145,6 +170,12 @@ begin
                 duty_izq <= std_logic_vector(to_unsigned(0, 8));
                 duty_der <= std_logic_vector(to_unsigned(0, 8));
         end case;
+
+        -- [v3] Impulso de arranque (vence la friccion estatica); META queda detenido
+        if (kick = '1') and (est_act /= ST_META) then
+            duty_izq <= std_logic_vector(to_unsigned(255, 8));
+            duty_der <= std_logic_vector(to_unsigned(255, 8));
+        end if;
     end process;
 
     estado <= est_act;
