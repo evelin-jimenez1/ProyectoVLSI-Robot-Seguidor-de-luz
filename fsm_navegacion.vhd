@@ -3,6 +3,7 @@
 -- [v1] 2026-12-03: SEGUIR: en las curvas la rueda interna sube de 40% a 60% para que las dos ruedas empujen.
 -- [v2] 2026-12-03: BUSCAR: duty de 60% a 80% porque con 60% los motores no arrancaban.
 -- [v3] 2026-12-03: Impulso de arranque: 200 ms al 100% tras reset y cada cambio de estado, para vencer la friccion estatica.
+-- [v4] 2026-12-04: SEGUIR/BUSCAR: con luz lateral gira en su sitio hasta que el sensor frontal la ve; memoria del ultimo lado con luz.
 -- ============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
@@ -40,6 +41,8 @@ architecture rtl of fsm_navegacion is
     signal est_prev : std_logic_vector(3 downto 0) := "0000";
     signal ms_kick  : integer range 0 to 255 := 0;
     signal kick     : std_logic := '1';
+    -- [v4] Ultimo lado donde se vio luz: '1' = derecha, '0' = izquierda
+    signal ultimo_lado : std_logic := '1';
 begin
     -- [v3] Proceso que mide 200 ms desde el ultimo cambio de estado (o reset)
     process(clk)
@@ -70,7 +73,14 @@ begin
             if rst = '1' then
                 est_act <= ST_BUSCAR;
                 ms_giro <= 0;
+                ultimo_lado <= '1';
             else
+                -- [v4] Recuerda el ultimo lado donde vio luz (para orientar la busqueda)
+                if luz(2) = '1' then
+                    ultimo_lado <= '1';
+                elsif luz(1) = '1' then
+                    ultimo_lado <= '0';
+                end if;
                 hay_luz    := (luz /= "0000");
                 -- Si el sensor frontal ve el foco (luz(0)='1'), no esquiva el propio foco al acercarse
                 hay_obs    := ((obs(0) = '1') and (luz(0) = '0')) or (obs(1) = '1') or (obs(2) = '1');
@@ -113,7 +123,7 @@ begin
     wd_en  <= '1' when (est_act = ST_ESQUIVA) else '0';
     wd_clr <= '1' when (est_act /= ST_ESQUIVA) else '0';
 
-    process(est_act, luz, obs, ms_giro, kick)
+    process(est_act, luz, obs, ms_giro, kick, ultimo_lado)
     begin
         dir_izq  <= '1';
         dir_der  <= '1';
@@ -122,30 +132,37 @@ begin
 
         case est_act is
             when ST_BUSCAR =>
-                dir_izq  <= '1'; dir_der  <= '0';
-                -- [v2] BUSCAR: 60% -> 80% (153 -> 204); con 60% los motores no arrancaban
+                -- [v4] BUSCAR: gira sobre su eje hacia el ultimo lado donde vio luz
+                if ultimo_lado = '1' then
+                    dir_izq <= '1'; dir_der <= '0'; -- derecha (horario)
+                else
+                    dir_izq <= '0'; dir_der <= '1'; -- izquierda
+                end if;
                 duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
-                duty_der <= std_logic_vector(to_unsigned(204, 8)); -- 80%
+                duty_der <= std_logic_vector(to_unsigned(204, 8));
 
             when ST_SEGUIR =>
-                if luz(0) = '1' then -- Frente
+                -- [v4] SEGUIR: con luz lateral gira EN SU SITIO hasta que el sensor frontal la vea (antes hacia curva avanzando)
+                if luz(0) = '1' then -- Luz al frente: avanza recto
                     dir_izq  <= '1'; dir_der  <= '1';
                     duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
                     duty_der <= std_logic_vector(to_unsigned(204, 8));
-                elsif luz(1) = '1' then -- Izquierda
-                    dir_izq  <= '1'; dir_der  <= '1';
-                    -- [v1] Rueda interna de la curva: 40% -> 60% (102 -> 153) para que ambas ruedas empujen
-                    duty_izq <= std_logic_vector(to_unsigned(153, 8)); -- 60% (rueda interna tambien empuja)
-                    duty_der <= std_logic_vector(to_unsigned(204, 8)); -- 80%
-                elsif luz(2) = '1' then -- Derecha
-                    dir_izq  <= '1'; dir_der  <= '1';
+                elsif luz(1) = '1' then -- Luz a la izquierda: gira en su sitio a la izquierda
+                    dir_izq  <= '0'; dir_der  <= '1';
                     duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
-                    -- [v1] Rueda interna de la curva: 40% -> 60% (102 -> 153) para que ambas ruedas empujen
-                    duty_der <= std_logic_vector(to_unsigned(153, 8)); -- 60% (rueda interna tambien empuja)
-                else -- Solo atrás
+                    duty_der <= std_logic_vector(to_unsigned(204, 8));
+                elsif luz(2) = '1' then -- Luz a la derecha: gira en su sitio a la derecha
                     dir_izq  <= '1'; dir_der  <= '0';
-                    duty_izq <= std_logic_vector(to_unsigned(153, 8)); -- 60%
-                    duty_der <= std_logic_vector(to_unsigned(153, 8));
+                    duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
+                    duty_der <= std_logic_vector(to_unsigned(204, 8));
+                else -- Luz solo atras: gira hacia el ultimo lado visto
+                    if ultimo_lado = '1' then
+                        dir_izq <= '1'; dir_der <= '0';
+                    else
+                        dir_izq <= '0'; dir_der <= '1';
+                    end if;
+                    duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
+                    duty_der <= std_logic_vector(to_unsigned(204, 8));
                 end if;
 
             when ST_ESQUIVA =>
