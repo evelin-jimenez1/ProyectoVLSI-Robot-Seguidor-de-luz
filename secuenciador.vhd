@@ -1,3 +1,5 @@
+-- secuenciador: activa un sensor a la vez, en turnos, para que los ultrasonicos
+-- no se interfieran. Cada canal dispara una vez por periodo.
 library ieee;
 use ieee.std_logic_1164.all;
 
