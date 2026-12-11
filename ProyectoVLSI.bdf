@@ -1,0 +1,1746 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+*/
+(header "graphic" (version "1.4"))
+(pin
+	(input)
+	(rect -224 -88 -56 -72)
+	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
+	(text "clk" (rect 5 0 17 11)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
+	(annotation_block (location)(rect -288 -72 -224 -56))
+)
+(pin
+	(input)
+	(rect 600 608 768 624)
+	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
+	(text "echo_in[3..0]" (rect 5 0 66 11)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
+	(annotation_block (location)(rect 544 624 600 640))
+)
+(pin
+	(input)
+	(rect -216 -40 -48 -24)
+	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
+	(text "KEY0" (rect 5 0 32 11)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
+	(annotation_block (location)(rect -272 -24 -216 -8))
+)
+(pin
+	(input)
+	(rect 312 104 480 120)
+	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
+	(text "luz_in[3..0]" (rect 5 0 57 11)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
+	(annotation_block (location)(rect 248 120 312 136))
+)
+(pin
+	(output)
+	(rect 1464 1064 1640 1080)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "trig[3..0]" (rect 90 0 128 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 1640 1080 1696 1096))
+)
+(pin
+	(output)
+	(rect 2160 8 2336 24)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "LEDR[8..0]" (rect 90 0 141 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2336 24 2392 40))
+)
+(pin
+	(output)
+	(rect 1352 80 1528 96)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "dir_izq_n" (rect 90 0 133 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 1528 96 1600 112))
+)
+(pin
+	(output)
+	(rect 1352 120 1528 136)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "dir_der_n" (rect 90 0 134 11)(font "DejaVu Sans Condensed" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 1528 136 1592 152))
+)
+(pin
+	(output)
+	(rect 2024 128 2200 144)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "pwm_izq" (rect 90 0 132 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2200 144 2272 160))
+)
+(pin
+	(output)
+	(rect 2016 272 2192 288)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "pwm_der" (rect 90 0 134 11)(font "DejaVu Sans Condensed" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2192 288 2256 304))
+)
+(pin
+	(output)
+	(rect 1472 256 1648 272)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "dir_izq" (rect 90 0 121 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 1648 272 1712 288))
+)
+(pin
+	(output)
+	(rect 1472 272 1648 288)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "dir_der" (rect 90 0 124 11)(font "DejaVu Sans Condensed" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 1648 288 1720 304))
+)
+(pin
+	(output)
+	(rect 2016 40 2192 56)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "HEX0[6..0]" (rect 90 0 141 11)(font "Arial" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2192 56 2256 72))
+)
+(symbol
+	(rect 88 224 216 304)
+	(text "divisor_frec" (rect 5 0 59 11)(font "Arial" ))
+	(text "inst1" (rect 8 64 31 75)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 128 32)
+		(output)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 94 27 110 38)(font "Arial" ))
+		(line (pt 128 32)(pt 112 32))
+	)
+	(parameter
+		"N"
+		"50"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 112 64))
+	)
+	(annotation_block (parameter)(rect 216 192 408 224))
+)
+(symbol
+	(rect 88 352 216 432)
+	(text "divisor_frec" (rect 5 0 59 11)(font "Arial" ))
+	(text "inst2" (rect 8 64 31 75)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 128 32)
+		(output)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 94 27 110 38)(font "Arial" ))
+		(line (pt 128 32)(pt 112 32))
+	)
+	(parameter
+		"N"
+		"50000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 112 64))
+	)
+	(annotation_block (parameter)(rect 216 320 405 346))
+)
+(symbol
+	(rect 88 480 216 560)
+	(text "divisor_frec" (rect 5 0 59 11)(font "Arial" ))
+	(text "inst3" (rect 8 64 31 75)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 128 32)
+		(output)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 94 27 110 38)(font "Arial" ))
+		(line (pt 128 32)(pt 112 32))
+	)
+	(parameter
+		"N"
+		"50000000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 112 64))
+	)
+	(annotation_block (parameter)(rect 216 448 425 474))
+)
+(symbol
+	(rect 80 88 208 168)
+	(text "divisor_frec" (rect 5 0 59 11)(font "Arial" ))
+	(text "inst" (rect 8 64 24 75)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 128 32)
+		(output)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 94 27 110 38)(font "Arial" ))
+		(line (pt 128 32)(pt 112 32))
+	)
+	(parameter
+		"N"
+		"11"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 112 64))
+	)
+	(annotation_block (parameter)(rect 208 56 394 82))
+)
+(symbol
+	(rect 536 240 784 352)
+	(text "verificador" (rect 5 0 54 11)(font "Arial" ))
+	(text "inst5" (rect 8 96 31 107)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "d_in[(ancho-1)..0]" (rect 0 0 83 11)(font "Arial" ))
+		(text "d_in[(ancho-1)..0]" (rect 21 59 104 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 248 32)
+		(output)
+		(text "d_out[(ancho-1)..0]" (rect 0 0 89 11)(font "Arial" ))
+		(text "d_out[(ancho-1)..0]" (rect 152 27 241 38)(font "Arial" ))
+		(line (pt 248 32)(pt 232 32)(line_width 3))
+	)
+	(parameter
+		"ANCHO"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"INVERTIR"
+		"false"
+		""
+		(type "PARAMETER_ENUM")	)
+	(drawing
+		(rectangle (rect 16 16 232 96))
+	)
+	(annotation_block (parameter)(rect 784 200 976 240))
+)
+(symbol
+	(rect 544 448 744 560)
+	(text "secuenciador" (rect 5 0 68 11)(font "Arial" ))
+	(text "inst6" (rect 8 96 31 107)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 21 59 37 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 200 32)
+		(output)
+		(text "en_out[(canales-1)..0]" (rect 0 0 103 11)(font "Arial" ))
+		(text "en_out[(canales-1)..0]" (rect 92 27 195 38)(font "Arial" ))
+		(line (pt 200 32)(pt 184 32)(line_width 3))
+	)
+	(parameter
+		"CANALES"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"PERIODO"
+		"60"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 184 96))
+	)
+	(annotation_block (parameter)(rect 744 408 936 448))
+)
+(symbol
+	(rect 944 472 1128 616)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst7" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"870"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 432 1336 472))
+)
+(symbol
+	(rect 944 648 1128 792)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst8" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"580"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 608 1329 647))
+)
+(symbol
+	(rect 944 832 1128 976)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst9" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"580"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 792 1329 831))
+)
+(symbol
+	(rect 944 1024 1128 1168)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst10" (rect 8 128 38 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"580"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 984 1329 1023))
+)
+(symbol
+	(rect 1416 480 1648 560)
+	(text "comparador" (rect 5 0 62 11)(font "Arial" ))
+	(text "inst11" (rect 8 64 38 75)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "dato_in[(ancho-1)..0]" (rect 0 0 97 11)(font "Arial" ))
+		(text "dato_in[(ancho-1)..0]" (rect 21 27 118 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 3))
+	)
+	(port
+		(pt 232 32)
+		(output)
+		(text "menor_que" (rect 0 0 54 11)(font "Arial" ))
+		(text "menor_que" (rect 166 27 220 38)(font "Arial" ))
+		(line (pt 232 32)(pt 216 32))
+	)
+	(parameter
+		"ANCHO"
+		"16"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"UMBRAL"
+		"580"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 216 64))
+	)
+	(annotation_block (parameter)(rect 1648 440 1840 480))
+)
+(symbol
+	(rect 552 -120 704 24)
+	(text "watchdog" (rect 5 0 51 11)(font "Arial" ))
+	(text "inst13" (rect 8 128 38 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 21 59 37 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "en" (rect 0 0 11 11)(font "Arial" ))
+		(text "en" (rect 21 75 32 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "clear" (rect 0 0 23 11)(font "Arial" ))
+		(text "clear" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 152 32)
+		(output)
+		(text "timeout" (rect 0 0 35 11)(font "Arial" ))
+		(text "timeout" (rect 102 27 137 38)(font "Arial" ))
+		(line (pt 152 32)(pt 136 32))
+	)
+	(parameter
+		"LIMITE"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 136 128))
+	)
+	(annotation_block (parameter)(rect 704 -152 896 -120))
+)
+(symbol
+	(rect 1680 104 1880 216)
+	(text "motor" (rect 5 0 33 11)(font "Arial" ))
+	(text "inst14" (rect 8 96 38 107)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 21 59 37 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "duty[(bits-1)..0]" (rect 0 0 70 11)(font "Arial" ))
+		(text "duty[(bits-1)..0]" (rect 21 75 91 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 200 32)
+		(output)
+		(text "pwm_out" (rect 0 0 43 11)(font "Arial" ))
+		(text "pwm_out" (rect 143 27 186 38)(font "Arial" ))
+		(line (pt 200 32)(pt 184 32))
+	)
+	(parameter
+		"BITS"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 184 96))
+	)
+	(annotation_block (parameter)(rect 1880 72 2072 104))
+)
+(symbol
+	(rect 1688 248 1888 360)
+	(text "motor" (rect 5 0 33 11)(font "Arial" ))
+	(text "inst15" (rect 8 96 38 107)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick" (rect 0 0 16 11)(font "Arial" ))
+		(text "tick" (rect 21 59 37 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "duty[(bits-1)..0]" (rect 0 0 70 11)(font "Arial" ))
+		(text "duty[(bits-1)..0]" (rect 21 75 91 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 200 32)
+		(output)
+		(text "pwm_out" (rect 0 0 43 11)(font "Arial" ))
+		(text "pwm_out" (rect 143 27 186 38)(font "Arial" ))
+		(line (pt 200 32)(pt 184 32))
+	)
+	(parameter
+		"BITS"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 184 96))
+	)
+	(annotation_block (parameter)(rect 1888 216 2080 248))
+)
+(symbol
+	(rect 1672 -16 1864 64)
+	(text "display_telemetria" (rect 5 0 91 11)(font "Arial" ))
+	(text "inst16" (rect 8 64 38 75)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "bin_in[3..0]" (rect 0 0 51 11)(font "Arial" ))
+		(text "bin_in[3..0]" (rect 21 27 72 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 3))
+	)
+	(port
+		(pt 192 32)
+		(output)
+		(text "seg_out[6..0]" (rect 0 0 61 11)(font "Arial" ))
+		(text "seg_out[6..0]" (rect 120 27 181 38)(font "Arial" ))
+		(line (pt 192 32)(pt 176 32)(line_width 3))
+	)
+	(parameter
+		"ACTIVO_BAJO"
+		"true"
+		""
+		(type "PARAMETER_ENUM")	)
+	(drawing
+		(rectangle (rect 16 16 176 64))
+	)
+	(annotation_block (parameter)(rect 1864 -48 2056 -16))
+)
+(symbol
+	(rect 536 72 784 184)
+	(text "verificador" (rect 5 0 54 11)(font "Arial" ))
+	(text "inst4" (rect 8 96 31 107)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "d_in[(ancho-1)..0]" (rect 0 0 83 11)(font "Arial" ))
+		(text "d_in[(ancho-1)..0]" (rect 21 59 104 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 248 32)
+		(output)
+		(text "d_out[(ancho-1)..0]" (rect 0 0 89 11)(font "Arial" ))
+		(text "d_out[(ancho-1)..0]" (rect 152 27 241 38)(font "Arial" ))
+		(line (pt 248 32)(pt 232 32)(line_width 3))
+	)
+	(parameter
+		"ANCHO"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"INVERTIR"
+		"true"
+		""
+		(type "PARAMETER_ENUM")	)
+	(drawing
+		(rectangle (rect 16 16 232 96))
+	)
+	(annotation_block (parameter)(rect 784 32 970 71))
+)
+(symbol
+	(rect 1192 184 1384 360)
+	(text "fsm_navegacion" (rect 5 0 82 11)(font "Arial" ))
+	(text "inst12" (rect 8 160 36 171)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_ms" (rect 0 0 36 11)(font "Arial" ))
+		(text "tick_ms" (rect 21 59 57 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "luz[3..0]" (rect 0 0 37 11)(font "Arial" ))
+		(text "luz[3..0]" (rect 21 75 58 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "obs[3..0]" (rect 0 0 41 11)(font "Arial" ))
+		(text "obs[3..0]" (rect 21 91 62 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "cerca_f" (rect 0 0 35 11)(font "Arial" ))
+		(text "cerca_f" (rect 21 107 56 118)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "atasco" (rect 0 0 31 11)(font "Arial" ))
+		(text "atasco" (rect 21 123 52 134)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 192 32)
+		(output)
+		(text "estado[3..0]" (rect 0 0 55 11)(font "Arial" ))
+		(text "estado[3..0]" (rect 125 27 180 38)(font "Arial" ))
+		(line (pt 192 32)(pt 176 32)(line_width 3))
+	)
+	(port
+		(pt 192 48)
+		(output)
+		(text "wd_en" (rect 0 0 31 11)(font "Arial" ))
+		(text "wd_en" (rect 145 43 176 54)(font "Arial" ))
+		(line (pt 192 48)(pt 176 48))
+	)
+	(port
+		(pt 192 64)
+		(output)
+		(text "wd_clr" (rect 0 0 31 11)(font "Arial" ))
+		(text "wd_clr" (rect 145 59 176 70)(font "Arial" ))
+		(line (pt 192 64)(pt 176 64))
+	)
+	(port
+		(pt 192 80)
+		(output)
+		(text "dir_izq" (rect 0 0 31 11)(font "Arial" ))
+		(text "dir_izq" (rect 145 75 176 86)(font "Arial" ))
+		(line (pt 192 80)(pt 176 80))
+	)
+	(port
+		(pt 192 96)
+		(output)
+		(text "dir_der" (rect 0 0 34 11)(font "Arial" ))
+		(text "dir_der" (rect 143 91 177 102)(font "Arial" ))
+		(line (pt 192 96)(pt 176 96))
+	)
+	(port
+		(pt 192 112)
+		(output)
+		(text "duty_izq[7..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "duty_izq[7..0]" (rect 118 107 181 118)(font "Arial" ))
+		(line (pt 192 112)(pt 176 112)(line_width 3))
+	)
+	(port
+		(pt 192 128)
+		(output)
+		(text "duty_der[7..0]" (rect 0 0 64 11)(font "Arial" ))
+		(text "duty_der[7..0]" (rect 117 123 181 134)(font "Arial" ))
+		(line (pt 192 128)(pt 176 128)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 176 160))
+	)
+)
+(symbol
+	(rect 1240 72 1288 104)
+	(text "NOT" (rect 1 0 21 9)(font "Arial" (font_size 6)))
+	(text "inst17" (rect 3 21 33 32)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 16)
+		(input)
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(line (pt 0 16)(pt 13 16))
+	)
+	(port
+		(pt 48 16)
+		(output)
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(line (pt 39 16)(pt 48 16))
+	)
+	(drawing
+		(line (pt 13 25)(pt 13 7))
+		(line (pt 13 7)(pt 31 16))
+		(line (pt 13 25)(pt 31 16))
+		(circle (rect 31 12 39 20))
+	)
+)
+(symbol
+	(rect 1240 112 1288 144)
+	(text "NOT" (rect 1 0 21 9)(font "Arial" (font_size 6)))
+	(text "inst18" (rect 3 21 33 32)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 16)
+		(input)
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(line (pt 0 16)(pt 13 16))
+	)
+	(port
+		(pt 48 16)
+		(output)
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(line (pt 39 16)(pt 48 16))
+	)
+	(drawing
+		(line (pt 13 25)(pt 13 7))
+		(line (pt 13 7)(pt 31 16))
+		(line (pt 13 25)(pt 31 16))
+		(circle (rect 31 12 39 20))
+	)
+)
+(symbol
+	(rect -8 -48 40 -16)
+	(text "NOT" (rect 1 0 21 9)(font "Arial" (font_size 6)))
+	(text "not_rst" (rect 3 21 36 32)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 16)
+		(input)
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(text "IN" (rect 2 7 14 18)(font "Courier New" (bold))(invisible))
+		(line (pt 0 16)(pt 13 16))
+	)
+	(port
+		(pt 48 16)
+		(output)
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(text "OUT" (rect 32 7 52 18)(font "Courier New" (bold))(invisible))
+		(line (pt 39 16)(pt 48 16))
+	)
+	(drawing
+		(line (pt 13 25)(pt 13 7))
+		(line (pt 13 7)(pt 31 16))
+		(line (pt 13 25)(pt 31 16))
+		(circle (rect 31 12 39 20))
+	)
+)
+(connector
+	(text "clk" (rect -54 -96 -40 -85)(font "DejaVu Sans Condensed" ))
+	(pt -56 -80)
+	(pt -24 -80)
+)
+(connector
+	(text "clk" (rect 58 104 72 115)(font "DejaVu Sans Condensed" ))
+	(pt 80 120)
+	(pt 48 120)
+)
+(connector
+	(text "clk" (rect 58 240 72 251)(font "DejaVu Sans Condensed" ))
+	(pt 88 256)
+	(pt 48 256)
+)
+(connector
+	(text "clk" (rect 58 368 72 379)(font "DejaVu Sans Condensed" ))
+	(pt 88 384)
+	(pt 48 384)
+)
+(connector
+	(text "clk" (rect 58 496 72 507)(font "DejaVu Sans Condensed" ))
+	(pt 88 512)
+	(pt 48 512)
+)
+(connector
+	(text "clk" (rect 514 88 528 99)(font "DejaVu Sans Condensed" ))
+	(pt 536 104)
+	(pt 504 104)
+)
+(connector
+	(text "clk" (rect 530 -104 544 -93)(font "DejaVu Sans Condensed" ))
+	(pt 552 -88)
+	(pt 520 -88)
+)
+(connector
+	(text "clk" (rect 514 256 528 267)(font "DejaVu Sans Condensed" ))
+	(pt 536 272)
+	(pt 504 272)
+)
+(connector
+	(text "clk" (rect 506 464 520 475)(font "DejaVu Sans Condensed" ))
+	(pt 544 480)
+	(pt 496 480)
+)
+(connector
+	(text "clk" (rect 922 488 936 499)(font "DejaVu Sans Condensed" ))
+	(pt 944 504)
+	(pt 912 504)
+)
+(connector
+	(text "clk" (rect 914 664 928 675)(font "DejaVu Sans Condensed" ))
+	(pt 944 680)
+	(pt 904 680)
+)
+(connector
+	(text "clk" (rect 906 848 920 859)(font "DejaVu Sans Condensed" ))
+	(pt 944 864)
+	(pt 896 864)
+)
+(connector
+	(text "clk" (rect 914 1040 928 1051)(font "DejaVu Sans Condensed" ))
+	(pt 944 1056)
+	(pt 904 1056)
+)
+(connector
+	(text "rst" (rect 58 120 70 131)(font "DejaVu Sans Condensed" ))
+	(pt 80 136)
+	(pt 48 136)
+)
+(connector
+	(text "rst" (rect 58 256 70 267)(font "DejaVu Sans Condensed" ))
+	(pt 88 272)
+	(pt 48 272)
+)
+(connector
+	(text "rst" (rect 58 384 70 395)(font "DejaVu Sans Condensed" ))
+	(pt 88 400)
+	(pt 48 400)
+)
+(connector
+	(text "rst" (rect 58 512 70 523)(font "DejaVu Sans Condensed" ))
+	(pt 88 528)
+	(pt 48 528)
+)
+(connector
+	(text "rst" (rect 530 -88 542 -77)(font "DejaVu Sans Condensed" ))
+	(pt 552 -72)
+	(pt 520 -72)
+)
+(connector
+	(text "rst" (rect 514 104 526 115)(font "DejaVu Sans Condensed" ))
+	(pt 536 120)
+	(pt 504 120)
+)
+(connector
+	(text "rst" (rect 514 272 526 283)(font "DejaVu Sans Condensed" ))
+	(pt 536 288)
+	(pt 504 288)
+)
+(connector
+	(text "rst" (rect 506 480 518 491)(font "DejaVu Sans Condensed" ))
+	(pt 544 496)
+	(pt 496 496)
+)
+(connector
+	(text "rst" (rect 922 504 934 515)(font "DejaVu Sans Condensed" ))
+	(pt 944 520)
+	(pt 912 520)
+)
+(connector
+	(text "rst" (rect 914 680 926 691)(font "DejaVu Sans Condensed" ))
+	(pt 944 696)
+	(pt 904 696)
+)
+(connector
+	(text "rst" (rect 906 864 918 875)(font "DejaVu Sans Condensed" ))
+	(pt 944 880)
+	(pt 896 880)
+)
+(connector
+	(text "rst" (rect 914 1056 926 1067)(font "DejaVu Sans Condensed" ))
+	(pt 944 1072)
+	(pt 904 1072)
+)
+(connector
+	(text "tick_s" (rect 226 496 253 507)(font "DejaVu Sans Condensed" ))
+	(pt 216 512)
+	(pt 256 512)
+)
+(connector
+	(text "tick_ms" (rect 226 368 262 379)(font "DejaVu Sans Condensed" ))
+	(pt 216 384)
+	(pt 256 384)
+)
+(connector
+	(text "tick_us" (rect 226 240 259 251)(font "DejaVu Sans Condensed" ))
+	(pt 216 256)
+	(pt 256 256)
+)
+(connector
+	(text "tick_pwm" (rect 218 104 264 115)(font "DejaVu Sans Condensed" ))
+	(pt 208 120)
+	(pt 272 120)
+)
+(connector
+	(text "echo_in[3..0]" (rect 450 288 512 299)(font "DejaVu Sans Condensed" ))
+	(pt 536 304)
+	(pt 408 304)
+	(bus)
+)
+(connector
+	(pt 408 304)
+	(pt 408 296)
+	(bus)
+)
+(connector
+	(text "echo_sync[3..0]" (rect 794 256 869 267)(font "DejaVu Sans Condensed" ))
+	(pt 784 272)
+	(pt 920 272)
+	(bus)
+)
+(connector
+	(text "tick_ms" (rect 506 496 542 507)(font "DejaVu Sans Condensed" ))
+	(pt 544 512)
+	(pt 496 512)
+)
+(connector
+	(text "start_us[3..0]" (rect 754 464 817 475)(font "DejaVu Sans Condensed" ))
+	(pt 744 480)
+	(pt 840 480)
+	(bus)
+)
+(connector
+	(text "tick_us" (rect 906 520 939 531)(font "DejaVu Sans Condensed" ))
+	(pt 944 536)
+	(pt 896 536)
+)
+(connector
+	(text "tick_us" (rect 906 696 939 707)(font "DejaVu Sans Condensed" ))
+	(pt 944 712)
+	(pt 896 712)
+)
+(connector
+	(text "tick_us" (rect 906 880 939 891)(font "DejaVu Sans Condensed" ))
+	(pt 944 896)
+	(pt 896 896)
+)
+(connector
+	(text "tick_us" (rect 914 1072 947 1083)(font "DejaVu Sans Condensed" ))
+	(pt 944 1088)
+	(pt 904 1088)
+)
+(connector
+	(text "start_us[0]" (rect 898 536 949 547)(font "DejaVu Sans Condensed" ))
+	(pt 944 552)
+	(pt 888 552)
+)
+(connector
+	(text "start_us[1]" (rect 898 712 949 723)(font "DejaVu Sans Condensed" ))
+	(pt 944 728)
+	(pt 888 728)
+)
+(connector
+	(text "start_us[2]" (rect 874 896 925 907)(font "DejaVu Sans Condensed" ))
+	(pt 864 912)
+	(pt 944 912)
+)
+(connector
+	(text "start_us[3]" (rect 882 1088 933 1099)(font "DejaVu Sans Condensed" ))
+	(pt 872 1104)
+	(pt 944 1104)
+)
+(connector
+	(text "trig[0]" (rect 1138 488 1168 499)(font "DejaVu Sans Condensed" ))
+	(pt 1128 504)
+	(pt 1192 504)
+)
+(connector
+	(text "trig[1]" (rect 1138 664 1168 675)(font "DejaVu Sans Condensed" ))
+	(pt 1128 680)
+	(pt 1176 680)
+)
+(connector
+	(text "trig[2]" (rect 1138 848 1168 859)(font "DejaVu Sans Condensed" ))
+	(pt 1128 864)
+	(pt 1208 864)
+)
+(connector
+	(text "trig[3]" (rect 1154 1040 1184 1051)(font "DejaVu Sans Condensed" ))
+	(pt 1128 1056)
+	(pt 1216 1056)
+)
+(connector
+	(text "obs[0]" (rect 1138 504 1168 515)(font "DejaVu Sans Condensed" ))
+	(pt 1128 520)
+	(pt 1192 520)
+)
+(connector
+	(text "obs[1]" (rect 1138 680 1168 691)(font "DejaVu Sans Condensed" ))
+	(pt 1128 696)
+	(pt 1184 696)
+)
+(connector
+	(text "obs[2]" (rect 1138 864 1168 875)(font "DejaVu Sans Condensed" ))
+	(pt 1128 880)
+	(pt 1216 880)
+)
+(connector
+	(text "obs[3]" (rect 1138 1056 1168 1067)(font "DejaVu Sans Condensed" ))
+	(pt 1128 1072)
+	(pt 1216 1072)
+)
+(connector
+	(text "dist_f[15..0]" (rect 1138 520 1195 531)(font "DejaVu Sans Condensed" ))
+	(pt 1128 536)
+	(pt 1208 536)
+	(bus)
+)
+(connector
+	(text "dist_f[15..0]" (rect 1306 496 1363 507)(font "DejaVu Sans Condensed" ))
+	(pt 1416 512)
+	(pt 1296 512)
+	(bus)
+)
+(connector
+	(text "cerca_f" (rect 1658 496 1693 507)(font "DejaVu Sans Condensed" ))
+	(pt 1648 512)
+	(pt 1728 512)
+)
+(connector
+	(text "clk" (rect 1650 120 1664 131)(font "DejaVu Sans Condensed" ))
+	(pt 1640 136)
+	(pt 1680 136)
+)
+(connector
+	(text "rst" (rect 1650 136 1662 147)(font "DejaVu Sans Condensed" ))
+	(pt 1640 152)
+	(pt 1680 152)
+)
+(connector
+	(text "tick_pwm" (rect 1626 152 1672 163)(font "DejaVu Sans Condensed" ))
+	(pt 1584 168)
+	(pt 1680 168)
+)
+(connector
+	(text "clk" (rect 1666 264 1680 275)(font "DejaVu Sans Condensed" ))
+	(pt 1688 280)
+	(pt 1656 280)
+)
+(connector
+	(text "rst" (rect 1666 280 1678 291)(font "DejaVu Sans Condensed" ))
+	(pt 1688 296)
+	(pt 1656 296)
+)
+(connector
+	(text "tick_pwm" (rect 1650 296 1696 307)(font "DejaVu Sans Condensed" ))
+	(pt 1688 312)
+	(pt 1640 312)
+)
+(connector
+	(text "tick_s" (rect 506 -72 533 -61)(font "DejaVu Sans Condensed" ))
+	(pt 552 -56)
+	(pt 496 -56)
+)
+(connector
+	(text "wd_en" (rect 498 -56 528 -45)(font "DejaVu Sans Condensed" ))
+	(pt 552 -40)
+	(pt 488 -40)
+)
+(connector
+	(text "wd_clr" (rect 498 -40 528 -29)(font "DejaVu Sans Condensed" ))
+	(pt 552 -24)
+	(pt 488 -24)
+)
+(connector
+	(text "atasco" (rect 714 -104 745 -93)(font "DejaVu Sans Condensed" ))
+	(pt 704 -88)
+	(pt 792 -88)
+)
+(connector
+	(text "duty_izq[7..0]" (rect 1594 168 1660 179)(font "DejaVu Sans Condensed" ))
+	(pt 1680 184)
+	(pt 1584 184)
+	(bus)
+)
+(connector
+	(text "duty_der[7..0]" (rect 1626 312 1694 323)(font "DejaVu Sans Condensed" ))
+	(pt 1688 328)
+	(pt 1616 328)
+	(bus)
+)
+(connector
+	(text "estado[3..0]" (rect 1594 0 1653 11)(font "DejaVu Sans Condensed" ))
+	(pt 1672 16)
+	(pt 1584 16)
+	(bus)
+)
+(connector
+	(text "trig[3..0]" (rect 1346 1056 1388 1067)(font "DejaVu Sans Condensed" ))
+	(pt 1464 1072)
+	(pt 1336 1072)
+	(bus)
+)
+(connector
+	(pt 528 136)
+	(pt 528 144)
+	(bus)
+)
+(connector
+	(pt 536 136)
+	(pt 528 136)
+	(bus)
+)
+(connector
+	(text "echo_in[3..0]" (rect 778 600 840 611)(font "DejaVu Sans Condensed" ))
+	(pt 768 616)
+	(pt 848 616)
+	(bus)
+)
+(connector
+	(text "luz_sync[3..0]" (rect 808 88 874 99)(font "DejaVu Sans Condensed" ))
+	(pt 848 104)
+	(pt 784 104)
+	(bus)
+)
+(connector
+	(text "atasco,obs[3..0],luz_sync[3..0]" (rect 2010 0 2156 11)(font "DejaVu Sans Condensed" ))
+	(pt 2024 16)
+	(pt 2160 16)
+	(bus)
+)
+(connector
+	(pt 1288 128)
+	(pt 1352 128)
+)
+(connector
+	(pt 1288 88)
+	(pt 1352 88)
+)
+(connector
+	(text "dir_izq" (rect 1178 72 1209 83)(font "DejaVu Sans Condensed" ))
+	(pt 1240 88)
+	(pt 1168 88)
+)
+(connector
+	(text "dir_der" (rect 1178 112 1212 123)(font "DejaVu Sans Condensed" ))
+	(pt 1240 128)
+	(pt 1168 128)
+)
+(connector
+	(text "<<__$DEF_ALIAS97>>" (rect -46 -48 64 -37)(font "DejaVu Sans Condensed" )(invisible))
+	(pt -48 -32)
+	(pt -8 -32)
+)
+(connector
+	(text "rst" (rect 50 -48 62 -37)(font "DejaVu Sans Condensed" ))
+	(pt 40 -32)
+	(pt 96 -32)
+)
+(connector
+	(pt 480 144)
+	(pt 528 144)
+	(bus)
+)
+(connector
+	(pt 480 144)
+	(pt 480 112)
+	(bus)
+)
+(connector
+	(text "pwm_izq" (rect 1890 120 1932 131)(font "DejaVu Sans Condensed" ))
+	(pt 2024 136)
+	(pt 1880 136)
+)
+(connector
+	(text "pwm_der" (rect 1898 264 1942 275)(font "DejaVu Sans Condensed" ))
+	(pt 1888 280)
+	(pt 2016 280)
+)
+(connector
+	(text "clk" (rect 1162 200 1176 211)(font "DejaVu Sans Condensed" ))
+	(pt 1192 216)
+	(pt 1152 216)
+)
+(connector
+	(text "rst" (rect 1162 216 1174 227)(font "DejaVu Sans Condensed" ))
+	(pt 1192 232)
+	(pt 1152 232)
+)
+(connector
+	(text "tick_ms" (rect 1154 232 1190 243)(font "DejaVu Sans Condensed" ))
+	(pt 1192 248)
+	(pt 1144 248)
+)
+(connector
+	(text "luz_sync[3..0]" (rect 1122 248 1188 259)(font "DejaVu Sans Condensed" ))
+	(pt 1192 264)
+	(pt 1112 264)
+	(bus)
+)
+(connector
+	(text "estado[3..0]" (rect 1394 200 1453 211)(font "DejaVu Sans Condensed" ))
+	(pt 1384 216)
+	(pt 1464 216)
+	(bus)
+)
+(connector
+	(text "wd_en" (rect 1394 216 1424 227)(font "DejaVu Sans Condensed" ))
+	(pt 1384 232)
+	(pt 1448 232)
+)
+(connector
+	(text "wd_clr" (rect 1394 232 1424 243)(font "DejaVu Sans Condensed" ))
+	(pt 1384 248)
+	(pt 1456 248)
+)
+(connector
+	(text "duty_izq[7..0]" (rect 1394 280 1460 291)(font "DejaVu Sans Condensed" ))
+	(pt 1384 296)
+	(pt 1464 296)
+	(bus)
+)
+(connector
+	(text "duty_der[7..0]" (rect 1394 296 1462 307)(font "DejaVu Sans Condensed" ))
+	(pt 1384 312)
+	(pt 1464 312)
+	(bus)
+)
+(connector
+	(text "obs[3..0]" (rect 1106 264 1149 275)(font "DejaVu Sans Condensed" ))
+	(pt 1192 280)
+	(pt 1096 280)
+	(bus)
+)
+(connector
+	(text "cerca_f" (rect 1114 280 1149 291)(font "DejaVu Sans Condensed" ))
+	(pt 1104 296)
+	(pt 1192 296)
+)
+(connector
+	(text "atasco" (rect 1106 296 1137 307)(font "DejaVu Sans Condensed" ))
+	(pt 1192 312)
+	(pt 1096 312)
+)
+(connector
+	(text "dir_izq" (rect 1410 248 1441 259)(font "DejaVu Sans Condensed" ))
+	(pt 1384 264)
+	(pt 1472 264)
+)
+(connector
+	(text "dir_der" (rect 1394 264 1428 275)(font "DejaVu Sans Condensed" ))
+	(pt 1472 280)
+	(pt 1384 280)
+)
+(connector
+	(pt 2016 16)
+	(pt 2016 48)
+	(bus)
+)
+(connector
+	(text "HEX0[6..0]" (rect 1874 0 1925 11)(font "DejaVu Sans Condensed" ))
+	(pt 1864 16)
+	(pt 2016 16)
+	(bus)
+)
+(connector
+	(text "echo_sync[2]" (rect 866 912 929 923)(font "DejaVu Sans Condensed" ))
+	(pt 944 928)
+	(pt 856 928)
+)
+(connector
+	(text "echo_sync[3]" (rect 882 1104 945 1115)(font "DejaVu Sans Condensed" ))
+	(pt 944 1120)
+	(pt 872 1120)
+)
+(connector
+	(text "echo_sync[0]" (rect 866 728 929 739)(font "DejaVu Sans Condensed" ))
+	(pt 944 744)
+	(pt 856 744)
+)
+(connector
+	(text "echo_sync[1]" (rect 890 552 953 563)(font "DejaVu Sans Condensed" ))
+	(pt 944 568)
+	(pt 880 568)
+)
