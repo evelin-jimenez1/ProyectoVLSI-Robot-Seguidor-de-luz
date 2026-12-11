@@ -1,3 +1,4 @@
+-- motor: genera la senal PWM de un motor. El ciclo de trabajo (duty) va de 0 a 255.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
