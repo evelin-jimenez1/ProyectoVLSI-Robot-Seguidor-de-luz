@@ -1,3 +1,5 @@
+-- ultrasonico: maneja un sensor HC-SR04. Al recibir start manda el pulso de disparo
+-- (10 us), mide cuanto dura el eco y activa alerta si el obstaculo esta mas cerca del umbral.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -5,7 +7,7 @@ use ieee.numeric_std.all;
 entity ultrasonico is
     generic (
         UMBRAL_US  : positive := 870;   -- 870 us (~15 cm), 580 us (~10 cm)
-        TIMEOUT_US : positive := 38000  -- Tiempo máximo sin eco
+        TIMEOUT_US : positive := 38000  -- tiempo maximo sin eco
     );
     port (
         clk     : in  std_logic;
@@ -38,12 +40,14 @@ begin
             else
                 trig <= '0';
                 case est is
+                    -- espera la orden de medir
                     when IDLE =>
                         if start = '1' then
                             us_cnt <= (others => '0');
                             est    <= DISPARO;
                         end if;
 
+                    -- pulso de disparo de 10 us
                     when DISPARO =>
                         trig <= '1';
                         if tick_us = '1' then
@@ -55,6 +59,7 @@ begin
                             end if;
                         end if;
 
+                    -- espera que empiece el eco; sin eco al TIMEOUT no hay obstaculo
                     when ESPERA =>
                         if echo = '1' then
                             us_cnt <= (others => '0');
@@ -69,6 +74,7 @@ begin
                             end if;
                         end if;
 
+                    -- mide el ancho del eco y lo compara con el umbral
                     when MEDIR =>
                         if echo = '0' then
                             dist_r <= us_cnt;
