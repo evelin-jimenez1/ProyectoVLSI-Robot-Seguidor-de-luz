@@ -1,3 +1,4 @@
+-- comparador: indica con '1' si el dato (ancho del eco en us) es menor que el umbral.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
