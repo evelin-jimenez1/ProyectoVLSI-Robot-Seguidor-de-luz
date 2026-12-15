@@ -4,8 +4,6 @@
 -- Entradas: sensores de luz (luz), ultrasonicos (obs y obs_d diagonales) y atasco.
 -- Salidas: estado para el display, direccion y PWM de cada motor.
 -- Prioridad: META > atasco > obstaculo frontal > obstaculos laterales > luz.
--- En ESQUIVA gira por pasos y mide el frente hasta encontrar hueco.
--- Usa 5 sensores de obstaculo: frente, laterales, diagonales (se suman a los laterales) y atras.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -40,7 +38,7 @@ architecture rtl of fsm_navegacion is
     constant ST_CORRIGE : std_logic_vector(3 downto 0) := "0111";
 
     -- ajustes de potencia y tiempos (duty 0..255, tiempos en ms)
-    constant DUTY_GIRO_LUZ : natural := 190;
+    constant DUTY_GIRO_LUZ : natural := 230;
 
     constant T_CRUCE_MS    : natural := 600;
     constant T_VENTANA_MS  : natural := 1500;
@@ -56,12 +54,12 @@ architecture rtl of fsm_navegacion is
     constant N_LIBRES       : natural := 3;
 
     constant MAX_PASOS      : natural := 16;
-    constant T_KICK_RETRO_MS : natural := 150;
-    constant T_KICK_PASO_MS : natural := 50;
+    constant T_KICK_RETRO_MS : natural := 200;
+    constant T_KICK_PASO_MS : natural := 100;
     constant WD_EN_ESQUIVA  : boolean := false;
     constant T_RODEO_MS     : natural := 1200;
-    constant DUTY_RETRO     : natural := 204;
-    constant DUTY_GIRO_ESQ  : natural := 190;
+    constant DUTY_RETRO     : natural := 230;
+    constant DUTY_GIRO_ESQ  : natural := 220;
     constant DUTY_GIRO_FUERTE : natural := 230;
     constant DUTY_RODEO     : natural := 204;
     constant DUTY_CORR_EXT  : natural := 204;
@@ -69,6 +67,12 @@ architecture rtl of fsm_navegacion is
 
     -- DIAG_EN: usa los sensores diagonales junto con los laterales
     constant DIAG_EN : boolean := true;
+
+    -- BUSCA_TRAS_GIRO: despues del estado 4 busca la luz antes de avanzar
+    constant BUSCA_TRAS_GIRO : boolean := true;
+
+    -- INVERTIR_EVASION: invierte el lado de giro al esquivar (estado 3 y 7)
+    constant INVERTIR_EVASION : boolean := true;
 
     constant MOSTRAR_ESTADOS_NUEVOS : boolean := false;
 
@@ -94,6 +98,7 @@ architecture rtl of fsm_navegacion is
     signal ms_lado     : integer range 0 to 2000 := 2000;
     signal ms_cruce    : integer range 0 to 1000 := 1000;
     signal cruce       : std_logic := '0';
+    signal buscar_forzado : std_logic := '0';
 begin
 
     -- obstaculos efectivos: cada lateral suma su diagonal
@@ -153,6 +158,7 @@ begin
 
     process(clk)
         variable hay_luz  : boolean;
+        variable luz_ok   : boolean;
         variable u_atasco : boolean;
         variable lado_libre : boolean;
     begin
@@ -164,6 +170,7 @@ begin
                 pasos <= 0;
                 libre_cnt <= 0;
                 giro_der <= '1';
+                buscar_forzado <= '0';
                 ultimo_lado <= '1';
                 lado_valido <= '0';
                 ms_lado     <= 2000;
@@ -194,6 +201,7 @@ begin
 
                 -- condiciones de luz y de atasco
                 hay_luz  := (luz(2 downto 0) /= "000");
+                luz_ok   := (luz(0) = '1') or ((luz(1) = '1') and (luz(2) = '1'));
 
                 u_atasco := (obs(0) = '1') and (obs(1) = '1') and (obs(2) = '1');
 
@@ -212,6 +220,9 @@ begin
                             elsif ms_giro >= 1400 then
                                 ms_giro <= 0;
                                 est_act <= ST_BUSCAR;
+                                if BUSCA_TRAS_GIRO then
+                                    buscar_forzado <= '1';
+                                end if;
                             else
                                 ms_giro <= ms_giro + 1;
                             end if;
@@ -297,9 +308,11 @@ begin
                         if meta_tras = '1' then
                             est_act <= ST_META;
                             ms_giro <= 0;
+                            buscar_forzado <= '0';
                         elsif (atasco = '1') or u_atasco then
                             est_act <= ST_GIRO;
                             ms_giro <= 0;
+                            buscar_forzado <= '0';
                         elsif ob(0) = '1' then
                             est_act  <= ST_ESQUIVA;
                             ms_giro  <= 0;
@@ -307,6 +320,7 @@ begin
                             pasos    <= 0;
                             libre_cnt <= 0;
                             giro_der <= ultimo_lado;
+                            buscar_forzado <= '0';
                         elsif (ob(1) = '1') or (ob(2) = '1') then
                             est_act <= ST_CORRIGE;
                             ms_giro <= 0;
@@ -314,9 +328,10 @@ begin
                             if tick_ms = '1' then
                                 ms_giro <= ms_giro + 1;
                             end if;
-                        elsif hay_luz then
+                        elsif hay_luz and ((buscar_forzado = '0') or luz_ok) then
                             est_act <= ST_SEGUIR;
                             ms_giro <= 0;
+                            buscar_forzado <= '0';
                         else
                             est_act <= ST_BUSCAR;
                             ms_giro <= 0;
@@ -384,7 +399,7 @@ begin
                     duty_izq <= std_logic_vector(to_unsigned(DUTY_RETRO, 8));
                     duty_der <= std_logic_vector(to_unsigned(DUTY_RETRO, 8));
                 elsif fase = F_PASO then
-                    if giro_der = '1' then
+                    if (giro_der = '1') xor INVERTIR_EVASION then
                         dir_izq <= '1'; dir_der <= '0';
                     else
                         dir_izq <= '0'; dir_der <= '1';
@@ -414,11 +429,21 @@ begin
                 duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_EXT, 8));
 
                 if (ob(1) = '1') and (ob(2) = '0') then
-                    dir_der  <= '0';
-                    duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    if INVERTIR_EVASION then
+                        dir_izq  <= '0';
+                        duty_izq <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    else
+                        dir_der  <= '0';
+                        duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    end if;
                 elsif (ob(2) = '1') and (ob(1) = '0') then
-                    dir_izq  <= '0';
-                    duty_izq <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    if INVERTIR_EVASION then
+                        dir_der  <= '0';
+                        duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    else
+                        dir_izq  <= '0';
+                        duty_izq <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                    end if;
                 end if;
 
             when others =>
