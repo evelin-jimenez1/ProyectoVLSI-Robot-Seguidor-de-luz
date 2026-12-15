@@ -1,3 +1,5 @@
+-- verificador: sincroniza una entrada externa con el reloj (2 flip-flops) para evitar
+-- metaestabilidad. Con INVERTIR = true entrega la senal negada (botones activos en bajo).
 library ieee;
 use ieee.std_logic_1164.all;
 
