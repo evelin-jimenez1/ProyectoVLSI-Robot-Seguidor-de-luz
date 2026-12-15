@@ -37,7 +37,7 @@ architecture rtl of fsm_navegacion is
     constant ST_RODEO   : std_logic_vector(3 downto 0) := "0110";
     constant ST_CORRIGE : std_logic_vector(3 downto 0) := "0111";
 
-    -- ajustes de potencia y tiempos (duty 0..255, tiempos en ms)
+-- ajustes de potencia y tiempos (duty 0..255, tiempos en ms)
     constant DUTY_GIRO_LUZ : natural := 230;
 
     constant T_CRUCE_MS    : natural := 600;
@@ -65,13 +65,13 @@ architecture rtl of fsm_navegacion is
     constant DUTY_CORR_EXT  : natural := 204;
     constant DUTY_CORR_INT  : natural := 153;
 
-    -- DIAG_EN: usa los sensores diagonales junto con los laterales
+-- DIAG_EN: usa los sensores diagonales junto con los laterales
     constant DIAG_EN : boolean := true;
 
-    -- BUSCA_TRAS_GIRO: despues del estado 4 busca la luz antes de avanzar
+-- BUSCA_TRAS_GIRO: despues del estado 4 busca la luz antes de avanzar
     constant BUSCA_TRAS_GIRO : boolean := true;
 
-    -- INVERTIR_EVASION: invierte el lado de giro al esquivar (estado 3 y 7)
+-- INVERTIR_EVASION: invierte el lado de giro al esquivar (estado 3 y 7)
     constant INVERTIR_EVASION : boolean := true;
 
     constant MOSTRAR_ESTADOS_NUEVOS : boolean := false;
@@ -101,7 +101,7 @@ architecture rtl of fsm_navegacion is
     signal buscar_forzado : std_logic := '0';
 begin
 
-    -- obstaculos efectivos: cada lateral suma su diagonal
+-- obstaculos efectivos: cada lateral suma su diagonal
     ob(0) <= obs(0);
     ob(1) <= (obs(1) or obs_d(0)) when DIAG_EN else obs(1);
     ob(2) <= (obs(2) or obs_d(1)) when DIAG_EN else obs(2);
@@ -128,12 +128,12 @@ begin
         end if;
     end process;
 
-    -- impulso inicial para vencer la friccion de los motores
+-- impulso inicial para vencer la friccion de los motores
     kick <= '1' when ms_kick < 200 else '0';
     ini  <= '1' when ms_ini < 200 else '0';
     cruce <= '1' when ms_cruce < T_CRUCE_MS else '0';
 
-    -- META: luz trasera confirmada, activa solo despues del armado
+-- META: luz trasera confirmada, activa solo despues del armado
     meta_tras <= '1' when META_TRASERA and (ms_arm >= T_ARMADO_MS) and (ms_tras >= T_CONF_TRAS_MS) else '0';
     process(clk)
     begin
@@ -199,7 +199,7 @@ begin
                     lado_valido <= '1';
                 end if;
 
-                -- condiciones de luz y de atasco
+-- condiciones de luz y de atasco
                 hay_luz  := (luz(2 downto 0) /= "000");
                 luz_ok   := (luz(0) = '1') or ((luz(1) = '1') and (luz(2) = '1'));
 
@@ -209,7 +209,7 @@ begin
                     when ST_META =>
                         est_act <= ST_META;
 
-                    -- GIRO: retrocede y gira en su sitio, luego vuelve a BUSCAR
+-- GIRO: retrocede y gira en su sitio, luego vuelve a BUSCAR
                     when ST_GIRO =>
                         if meta_tras = '1' then
                             est_act <= ST_META;
@@ -228,7 +228,7 @@ begin
                             end if;
                         end if;
 
-                    -- ESQUIVA: retrocede, gira por pasos midiendo el frente y avanza al encontrar hueco
+-- ESQUIVA: retrocede, gira por pasos midiendo el frente y avanza al encontrar hueco
                     when ST_ESQUIVA =>
 
                         if meta_tras = '1' then
@@ -302,7 +302,7 @@ begin
                             end if;
                         end if;
 
-                    -- BUSCAR, SEGUIR, RODEO y CORRIGE: decide el siguiente estado por prioridad
+-- BUSCAR, SEGUIR, RODEO y CORRIGE: decide el siguiente estado por prioridad
                     when others =>
 
                         if meta_tras = '1' then
@@ -341,11 +341,11 @@ begin
         end if;
     end process;
 
-    -- watchdog externo (solo si WD_EN_ESQUIVA)
+-- watchdog externo (solo si WD_EN_ESQUIVA)
     wd_en  <= '1' when (WD_EN_ESQUIVA and (est_act = ST_ESQUIVA)) else '0';
     wd_clr <= '0' when (WD_EN_ESQUIVA and (est_act = ST_ESQUIVA)) else '1';
 
-    -- salidas a los motores segun el estado
+-- salidas a los motores segun el estado
     process(est_act, luz, ob, ms_giro, kick, ini, ultimo_lado, cruce, giro_der, fase)
     begin
         dir_izq  <= '1';
@@ -451,7 +451,7 @@ begin
                 duty_der <= std_logic_vector(to_unsigned(0, 8));
         end case;
 
-        -- impulso al 100% en arranque, GIRO y pasos de ESQUIVA
+-- impulso al 100% en arranque, GIRO y pasos de ESQUIVA
         if (est_act /= ST_META) and
            ((ini = '1') or ((kick = '1') and (est_act = ST_GIRO)) or
             ((est_act = ST_ESQUIVA) and (((fase = F_RETRO) and (ms_giro < T_KICK_RETRO_MS)) or
@@ -461,7 +461,7 @@ begin
         end if;
     end process;
 
-    -- RODEO y CORRIGE se muestran como 2 y 3
+-- RODEO y CORRIGE se muestran como 2 y 3
     estado <= est_act when (MOSTRAR_ESTADOS_NUEVOS or (est_act <= ST_META)) else
               ST_SEGUIR when est_act = ST_RODEO else
               ST_ESQUIVA;
