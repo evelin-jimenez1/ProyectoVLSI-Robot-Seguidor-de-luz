@@ -1,12 +1,10 @@
--- ============================================================================
--- fsm_navegacion.vhd  |  HISTORIAL DE CAMBIOS
--- [v1] 2026-12-03: SEGUIR: en las curvas la rueda interna sube de 40% a 60% para que las dos ruedas empujen.
--- [v2] 2026-12-03: BUSCAR: duty de 60% a 80% porque con 60% los motores no arrancaban.
--- [v3] 2026-12-03: Impulso de arranque: 200 ms al 100% tras reset y cada cambio de estado, para vencer la friccion estatica.
--- [v4] 2026-12-04: SEGUIR/BUSCAR: con luz lateral gira en su sitio hasta que el sensor frontal la ve; memoria del ultimo lado con luz.
--- [v5] 2026-12-04: Giros de busqueda mas lentos (constante DUTY_GIRO_LUZ), META exige 0.5 s sostenidos (T_META_MS) e impulso de arranque solo tras reset/ESQUIVA/GIRO.
--- [v6] 2026-12-04: DUTY_GIRO_LUZ de 153 a 180 (70%): punto medio entre potencia y velocidad de giro.
--- ============================================================================
+-- fsm_navegacion: maquina de estados del robot seguidor de luz.
+-- Estados: 1 BUSCAR, 2 SEGUIR, 3 ESQUIVA, 4 GIRO (escape de atasco), 5 META,
+--          6 RODEO y 7 CORRIGE (se muestran en el display como 2 y 3).
+-- Entradas: sensores de luz (luz), ultrasonicos (obs) y atasco.
+-- Salidas: estado para el display, direccion y PWM de cada motor.
+-- Prioridad: META > atasco > obstaculo frontal > obstaculos laterales > luz.
+-- En ESQUIVA gira por pasos y mide el frente hasta encontrar hueco.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -16,11 +14,11 @@ entity fsm_navegacion is
         clk      : in  std_logic;
         rst      : in  std_logic;
         tick_ms  : in  std_logic;
-        luz      : in  std_logic_vector(3 downto 0); -- 0:F, 1:I, 2:D, 3:A
-        obs      : in  std_logic_vector(3 downto 0); -- 0:F, 1:I, 2:D, 3:A
+        luz      : in  std_logic_vector(3 downto 0);
+        obs      : in  std_logic_vector(3 downto 0);
         cerca_f  : in  std_logic;
         atasco   : in  std_logic;
-        estado   : out std_logic_vector(3 downto 0); -- 1..5 directo a display_telemetria
+        estado   : out std_logic_vector(3 downto 0);
         wd_en    : out std_logic;
         wd_clr   : out std_logic;
         dir_izq  : out std_logic;
@@ -31,32 +29,67 @@ entity fsm_navegacion is
 end entity fsm_navegacion;
 
 architecture rtl of fsm_navegacion is
-    constant ST_BUSCAR  : std_logic_vector(3 downto 0) := "0001"; -- 1
-    constant ST_SEGUIR  : std_logic_vector(3 downto 0) := "0010"; -- 2
-    constant ST_ESQUIVA : std_logic_vector(3 downto 0) := "0011"; -- 3
-    constant ST_GIRO    : std_logic_vector(3 downto 0) := "0100"; -- 4
-    constant ST_META    : std_logic_vector(3 downto 0) := "0101"; -- 5
+    constant ST_BUSCAR  : std_logic_vector(3 downto 0) := "0001";
+    constant ST_SEGUIR  : std_logic_vector(3 downto 0) := "0010";
+    constant ST_ESQUIVA : std_logic_vector(3 downto 0) := "0011";
+    constant ST_GIRO    : std_logic_vector(3 downto 0) := "0100";
+    constant ST_META    : std_logic_vector(3 downto 0) := "0101";
+    constant ST_RODEO   : std_logic_vector(3 downto 0) := "0110";
+    constant ST_CORRIGE : std_logic_vector(3 downto 0) := "0111";
 
-    -- [v5] Ajustes faciles de calibrar
-    constant DUTY_GIRO_LUZ : natural := 180; -- [v6] 153 -> 180 (70%): punto medio, con 153 no giraba por el peso
-    -- giro buscando/siguiendo luz (0..255). Mas bajo = mas lento
-    constant T_META_MS     : natural := 500; -- ms que deben mantenerse luz frontal + obstaculo cerca para entrar a META
+    -- ajustes de potencia y tiempos (duty 0..255, tiempos en ms)
+    constant DUTY_GIRO_LUZ : natural := 190;
+
+    constant T_CRUCE_MS    : natural := 600;
+    constant T_VENTANA_MS  : natural := 1500;
+
+    constant META_TRASERA     : boolean := true;
+    constant T_ARMADO_MS      : natural := 2000;
+    constant T_CONF_TRAS_MS   : natural := 150;
+
+    constant T_RETRO_MS     : natural := 300;
+
+    constant T_PASO_MS      : natural := 120;
+    constant T_PAUSA_MS     : natural := 260;
+    constant N_LIBRES       : natural := 3;
+
+    constant MAX_PASOS      : natural := 16;
+    constant T_KICK_RETRO_MS : natural := 150;
+    constant T_KICK_PASO_MS : natural := 50;
+    constant WD_EN_ESQUIVA  : boolean := false;
+    constant T_RODEO_MS     : natural := 1200;
+    constant DUTY_RETRO     : natural := 204;
+    constant DUTY_GIRO_ESQ  : natural := 190;
+    constant DUTY_GIRO_FUERTE : natural := 230;
+    constant DUTY_RODEO     : natural := 204;
+    constant DUTY_CORR_EXT  : natural := 204;
+    constant DUTY_CORR_INT  : natural := 153;
+
+    constant MOSTRAR_ESTADOS_NUEVOS : boolean := false;
 
     signal est_act : std_logic_vector(3 downto 0) := ST_BUSCAR;
+    type fase_t is (F_RETRO, F_PASO, F_PAUSA);
+    signal fase    : fase_t := F_RETRO;
+    signal pasos   : integer range 0 to MAX_PASOS := 0;
+    signal libre_cnt : integer range 0 to N_LIBRES := 0;
     signal ms_giro : integer range 0 to 1400 := 0;
-    -- [v3] Impulso de arranque: 200 ms a duty maximo tras cada cambio de estado
+    signal giro_der : std_logic := '1';
+
     signal est_prev : std_logic_vector(3 downto 0) := "0000";
     signal ms_kick  : integer range 0 to 255 := 0;
     signal kick     : std_logic := '1';
-    -- [v5] Impulso solo despues de reset (200 ms)
     signal ms_ini   : integer range 0 to 255 := 0;
     signal ini      : std_logic := '1';
-    -- [v5] Tiempo que lleva cumpliendose la condicion de META
-    signal ms_meta  : integer range 0 to 1000 := 0;
-    -- [v4] Ultimo lado donde se vio luz: '1' = derecha, '0' = izquierda
+    signal ms_arm   : integer range 0 to 2000 := 0;
+    signal ms_tras  : integer range 0 to 255 := 0;
+    signal meta_tras : std_logic := '0';
     signal ultimo_lado : std_logic := '1';
+    signal lado_valido : std_logic := '0';
+    signal ms_lado     : integer range 0 to 2000 := 2000;
+    signal ms_cruce    : integer range 0 to 1000 := 1000;
+    signal cruce       : std_logic := '0';
 begin
-    -- [v3] Proceso que mide 200 ms desde el ultimo cambio de estado (o reset)
+
     process(clk)
     begin
         if rising_edge(clk) then
@@ -78,46 +111,90 @@ begin
         end if;
     end process;
 
+    -- impulso inicial para vencer la friccion de los motores
     kick <= '1' when ms_kick < 200 else '0';
     ini  <= '1' when ms_ini < 200 else '0';
+    cruce <= '1' when ms_cruce < T_CRUCE_MS else '0';
+
+    -- META: luz trasera confirmada, activa solo despues del armado
+    meta_tras <= '1' when META_TRASERA and (ms_arm >= T_ARMADO_MS) and (ms_tras >= T_CONF_TRAS_MS) else '0';
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                ms_arm  <= 0;
+                ms_tras <= 0;
+            else
+                if (tick_ms = '1') and (ms_arm < T_ARMADO_MS) then
+                    ms_arm <= ms_arm + 1;
+                end if;
+                if luz(3) = '1' then
+                    if (tick_ms = '1') and (ms_tras < T_CONF_TRAS_MS) then
+                        ms_tras <= ms_tras + 1;
+                    end if;
+                else
+                    ms_tras <= 0;
+                end if;
+            end if;
+        end if;
+    end process;
 
     process(clk)
-        variable hay_luz    : boolean;
-        variable hay_obs    : boolean;
-        variable es_esquina : boolean;
+        variable hay_luz  : boolean;
+        variable u_atasco : boolean;
+        variable lado_libre : boolean;
     begin
         if rising_edge(clk) then
             if rst = '1' then
                 est_act <= ST_BUSCAR;
                 ms_giro <= 0;
-                ms_meta <= 0;
+                fase <= F_RETRO;
+                pasos <= 0;
+                libre_cnt <= 0;
+                giro_der <= '1';
                 ultimo_lado <= '1';
+                lado_valido <= '0';
+                ms_lado     <= 2000;
+                ms_cruce    <= T_CRUCE_MS;
             else
-                -- [v5] La condicion de META debe sostenerse T_META_MS antes de actuar
-                if (luz(0) = '1') and (cerca_f = '1') then
-                    if (tick_ms = '1') and (ms_meta < T_META_MS) then
-                        ms_meta <= ms_meta + 1;
-                    end if;
-                else
-                    ms_meta <= 0;
+
+                if (tick_ms = '1') and (ms_cruce < T_CRUCE_MS) then
+                    ms_cruce <= ms_cruce + 1;
                 end if;
-                -- [v4] Recuerda el ultimo lado donde vio luz (para orientar la busqueda)
+                if (luz(1) = '1') or (luz(2) = '1') then
+                    ms_lado <= 0;
+                elsif (tick_ms = '1') and (ms_lado < 2000) then
+                    ms_lado <= ms_lado + 1;
+                end if;
                 if luz(2) = '1' then
+                    if (lado_valido = '1') and (ultimo_lado = '0') and (ms_lado < T_VENTANA_MS) then
+                        ms_cruce <= 0;
+                    end if;
                     ultimo_lado <= '1';
+                    lado_valido <= '1';
                 elsif luz(1) = '1' then
+                    if (lado_valido = '1') and (ultimo_lado = '1') and (ms_lado < T_VENTANA_MS) then
+                        ms_cruce <= 0;
+                    end if;
                     ultimo_lado <= '0';
+                    lado_valido <= '1';
                 end if;
-                hay_luz    := (luz /= "0000");
-                -- Si el sensor frontal ve el foco (luz(0)='1'), no esquiva el propio foco al acercarse
-                hay_obs    := ((obs(0) = '1') and (luz(0) = '0')) or (obs(1) = '1') or (obs(2) = '1');
-                es_esquina := (obs(0) = '1') and (luz(0) = '0') and ((obs(1) = '1') or (obs(2) = '1'));
+
+                -- condiciones de luz y de atasco
+                hay_luz  := (luz(2 downto 0) /= "000");
+
+                u_atasco := (obs(0) = '1') and (obs(1) = '1') and (obs(2) = '1');
 
                 case est_act is
                     when ST_META =>
                         est_act <= ST_META;
 
+                    -- GIRO: retrocede y gira en su sitio, luego vuelve a BUSCAR
                     when ST_GIRO =>
-                        if tick_ms = '1' then
+                        if meta_tras = '1' then
+                            est_act <= ST_META;
+                            ms_giro <= 0;
+                        elsif tick_ms = '1' then
                             if (ms_giro < 800) and (obs(3) = '1') then
                                 ms_giro <= 800;
                             elsif ms_giro >= 1400 then
@@ -128,29 +205,121 @@ begin
                             end if;
                         end if;
 
-                    when others =>
-                        ms_giro <= 0;
-                        -- [v5] META solo si la condicion se mantiene T_META_MS (evita falsos positivos)
-                        if (luz(0) = '1') and (cerca_f = '1') and (ms_meta >= T_META_MS) then
+                    -- ESQUIVA: retrocede, gira por pasos midiendo el frente y avanza al encontrar hueco
+                    when ST_ESQUIVA =>
+
+                        if meta_tras = '1' then
                             est_act <= ST_META;
-                        elsif (atasco = '1') or es_esquina then
+                            ms_giro <= 0;
+                        elsif atasco = '1' then
                             est_act <= ST_GIRO;
-                        elsif hay_obs then
-                            est_act <= ST_ESQUIVA;
+                            ms_giro <= 0;
+                        else
+                            if fase = F_RETRO then
+
+                                if (obs(1) = '1') and (obs(2) = '0') then
+                                    giro_der <= '1';
+                                elsif (obs(2) = '1') and (obs(1) = '0') then
+                                    giro_der <= '0';
+                                end if;
+                            else
+
+                                if (giro_der = '1') and (obs(2) = '1') and (obs(1) = '0') then
+                                    giro_der <= '0';
+                                elsif (giro_der = '0') and (obs(1) = '1') and (obs(2) = '0') then
+                                    giro_der <= '1';
+                                end if;
+                            end if;
+                            if giro_der = '1' then
+                                lado_libre := (obs(2) = '0');
+                            else
+                                lado_libre := (obs(1) = '0');
+                            end if;
+                            if tick_ms = '1' then
+                                case fase is
+                                    when F_RETRO =>
+                                        if (obs(3) = '1') or (ms_giro >= T_RETRO_MS) then
+                                            fase <= F_PASO;
+                                            ms_giro <= 0;
+                                        else
+                                            ms_giro <= ms_giro + 1;
+                                        end if;
+                                    when F_PASO =>
+                                        if ms_giro >= T_PASO_MS then
+                                            fase <= F_PAUSA;
+                                            ms_giro <= 0;
+                                            if pasos < MAX_PASOS then
+                                                pasos <= pasos + 1;
+                                            end if;
+                                        else
+                                            ms_giro <= ms_giro + 1;
+                                        end if;
+                                    when F_PAUSA =>
+                                        if ms_giro >= T_PAUSA_MS then
+                                            ms_giro <= 0;
+                                            if (obs(0) = '0') and lado_libre then
+                                                if (libre_cnt + 1) >= N_LIBRES then
+                                                    est_act <= ST_RODEO;
+                                                else
+                                                    libre_cnt <= libre_cnt + 1;
+                                                    fase <= F_PASO;
+                                                end if;
+                                            else
+                                                libre_cnt <= 0;
+                                                if pasos >= MAX_PASOS then
+                                                    est_act <= ST_GIRO;
+                                                else
+                                                    fase <= F_PASO;
+                                                end if;
+                                            end if;
+                                        else
+                                            ms_giro <= ms_giro + 1;
+                                        end if;
+                                end case;
+                            end if;
+                        end if;
+
+                    -- BUSCAR, SEGUIR, RODEO y CORRIGE: decide el siguiente estado por prioridad
+                    when others =>
+
+                        if meta_tras = '1' then
+                            est_act <= ST_META;
+                            ms_giro <= 0;
+                        elsif (atasco = '1') or u_atasco then
+                            est_act <= ST_GIRO;
+                            ms_giro <= 0;
+                        elsif obs(0) = '1' then
+                            est_act  <= ST_ESQUIVA;
+                            ms_giro  <= 0;
+                            fase     <= F_RETRO;
+                            pasos    <= 0;
+                            libre_cnt <= 0;
+                            giro_der <= ultimo_lado;
+                        elsif (obs(1) = '1') or (obs(2) = '1') then
+                            est_act <= ST_CORRIGE;
+                            ms_giro <= 0;
+                        elsif (est_act = ST_RODEO) and (ms_giro < T_RODEO_MS) then
+                            if tick_ms = '1' then
+                                ms_giro <= ms_giro + 1;
+                            end if;
                         elsif hay_luz then
                             est_act <= ST_SEGUIR;
+                            ms_giro <= 0;
                         else
                             est_act <= ST_BUSCAR;
+                            ms_giro <= 0;
                         end if;
                 end case;
             end if;
         end if;
     end process;
 
-    wd_en  <= '1' when (est_act = ST_ESQUIVA) else '0';
-    wd_clr <= '1' when (est_act /= ST_ESQUIVA) else '0';
+    -- watchdog externo (solo si WD_EN_ESQUIVA)
+    wd_en  <= '1' when (WD_EN_ESQUIVA and (est_act = ST_ESQUIVA)) else '0';
+    wd_clr <= '0' when (WD_EN_ESQUIVA and (est_act = ST_ESQUIVA)) else '1';
 
-    process(est_act, luz, obs, ms_giro, kick, ini, ultimo_lado)
+    -- salidas a los motores segun el estado
+    process(est_act, luz, obs, ms_giro, kick, ini, ultimo_lado, cruce, giro_der, fase)
     begin
         dir_izq  <= '1';
         dir_der  <= '1';
@@ -159,30 +328,34 @@ begin
 
         case est_act is
             when ST_BUSCAR =>
-                -- [v4] BUSCAR: gira sobre su eje hacia el ultimo lado donde vio luz
-                if ultimo_lado = '1' then
-                    dir_izq <= '1'; dir_der <= '0'; -- derecha (horario)
+                if cruce = '1' then
+                    dir_izq  <= '1'; dir_der  <= '1';
+                    duty_izq <= std_logic_vector(to_unsigned(204, 8));
+                    duty_der <= std_logic_vector(to_unsigned(204, 8));
                 else
-                    dir_izq <= '0'; dir_der <= '1'; -- izquierda
+                    if ultimo_lado = '1' then
+                        dir_izq <= '1'; dir_der <= '0';
+                    else
+                        dir_izq <= '0'; dir_der <= '1';
+                    end if;
+                    duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
+                    duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
                 end if;
-                duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8)); -- [v5] giro mas lento
-                duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
 
             when ST_SEGUIR =>
-                -- [v4] SEGUIR: con luz lateral gira EN SU SITIO hasta que el sensor frontal la vea (antes hacia curva avanzando)
-                if luz(0) = '1' then -- Luz al frente: avanza recto
+                if (luz(0) = '1') or ((luz(1) = '1') and (luz(2) = '1')) or (cruce = '1') then
                     dir_izq  <= '1'; dir_der  <= '1';
-                    duty_izq <= std_logic_vector(to_unsigned(204, 8)); -- 80%
+                    duty_izq <= std_logic_vector(to_unsigned(204, 8));
                     duty_der <= std_logic_vector(to_unsigned(204, 8));
-                elsif luz(1) = '1' then -- Luz a la izquierda: gira en su sitio a la izquierda
+                elsif luz(1) = '1' then
                     dir_izq  <= '0'; dir_der  <= '1';
                     duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
                     duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
-                elsif luz(2) = '1' then -- Luz a la derecha: gira en su sitio a la derecha
+                elsif luz(2) = '1' then
                     dir_izq  <= '1'; dir_der  <= '0';
                     duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
                     duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_LUZ, 8));
-                else -- Luz solo atras: gira hacia el ultimo lado visto
+                else
                     if ultimo_lado = '1' then
                         dir_izq <= '1'; dir_der <= '0';
                     else
@@ -193,13 +366,20 @@ begin
                 end if;
 
             when ST_ESQUIVA =>
-                if obs(1) = '1' then
-                    dir_izq <= '1'; dir_der <= '0';
-                else
-                    dir_izq <= '0'; dir_der <= '1';
+
+                if fase = F_RETRO then
+                    dir_izq <= '0'; dir_der <= '0';
+                    duty_izq <= std_logic_vector(to_unsigned(DUTY_RETRO, 8));
+                    duty_der <= std_logic_vector(to_unsigned(DUTY_RETRO, 8));
+                elsif fase = F_PASO then
+                    if giro_der = '1' then
+                        dir_izq <= '1'; dir_der <= '0';
+                    else
+                        dir_izq <= '0'; dir_der <= '1';
+                    end if;
+                    duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_ESQ, 8));
+                    duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_ESQ, 8));
                 end if;
-                duty_izq <= std_logic_vector(to_unsigned(179, 8)); -- 70%
-                duty_der <= std_logic_vector(to_unsigned(179, 8));
 
             when ST_GIRO =>
                 if ms_giro < 800 then
@@ -207,21 +387,45 @@ begin
                 else
                     dir_izq <= '0'; dir_der <= '1';
                 end if;
-                duty_izq <= std_logic_vector(to_unsigned(230, 8)); -- 90%
-                duty_der <= std_logic_vector(to_unsigned(230, 8));
+                duty_izq <= std_logic_vector(to_unsigned(DUTY_GIRO_FUERTE, 8));
+                duty_der <= std_logic_vector(to_unsigned(DUTY_GIRO_FUERTE, 8));
 
-            when others => -- ST_META
+            when ST_RODEO =>
+                dir_izq <= '1'; dir_der <= '1';
+                duty_izq <= std_logic_vector(to_unsigned(DUTY_RODEO, 8));
+                duty_der <= std_logic_vector(to_unsigned(DUTY_RODEO, 8));
+
+            when ST_CORRIGE =>
+
+                dir_izq <= '1'; dir_der <= '1';
+                duty_izq <= std_logic_vector(to_unsigned(DUTY_CORR_EXT, 8));
+                duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_EXT, 8));
+
+                if (obs(1) = '1') and (obs(2) = '0') then
+                    dir_der  <= '0';
+                    duty_der <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                elsif (obs(2) = '1') and (obs(1) = '0') then
+                    dir_izq  <= '0';
+                    duty_izq <= std_logic_vector(to_unsigned(DUTY_CORR_INT, 8));
+                end if;
+
+            when others =>
                 duty_izq <= std_logic_vector(to_unsigned(0, 8));
                 duty_der <= std_logic_vector(to_unsigned(0, 8));
         end case;
 
-        -- [v5] Impulso de arranque solo tras reset y en ESQUIVA/GIRO; no se aplica a los giros de busqueda ni a META
+        -- impulso al 100% en arranque, GIRO y pasos de ESQUIVA
         if (est_act /= ST_META) and
-           ((ini = '1') or ((kick = '1') and ((est_act = ST_ESQUIVA) or (est_act = ST_GIRO)))) then
+           ((ini = '1') or ((kick = '1') and (est_act = ST_GIRO)) or
+            ((est_act = ST_ESQUIVA) and (((fase = F_RETRO) and (ms_giro < T_KICK_RETRO_MS)) or
+                                         ((fase = F_PASO) and (ms_giro < T_KICK_PASO_MS))))) then
             duty_izq <= std_logic_vector(to_unsigned(255, 8));
             duty_der <= std_logic_vector(to_unsigned(255, 8));
         end if;
     end process;
 
-    estado <= est_act;
+    -- RODEO y CORRIGE se muestran como 2 y 3
+    estado <= est_act when (MOSTRAR_ESTADOS_NUEVOS or (est_act <= ST_META)) else
+              ST_SEGUIR when est_act = ST_RODEO else
+              ST_ESQUIVA;
 end architecture rtl;
