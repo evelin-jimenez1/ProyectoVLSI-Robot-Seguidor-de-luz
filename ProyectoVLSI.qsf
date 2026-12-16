@@ -75,10 +75,10 @@ set_location_assignment PIN_W10 -to luz_in[1]
 set_location_assignment PIN_V9 -to luz_in[2]
 set_location_assignment PIN_W9 -to luz_in[3]
 set_location_assignment PIN_V8 -to echo_in[0]
-set_location_assignment PIN_W8 -to echo_in[1]
+set_location_assignment PIN_Y6 -to echo_in[1]
 set_location_assignment PIN_V7 -to echo_in[2]
 set_location_assignment PIN_W7 -to echo_in[3]
-set_location_assignment PIN_W6 -to trig[0]
+set_location_assignment PIN_AA7 -to trig[0]
 set_location_assignment PIN_V5 -to trig[1]
 set_location_assignment PIN_W5 -to trig[2]
 set_location_assignment PIN_AA15 -to trig[3]
@@ -89,6 +89,18 @@ set_location_assignment PIN_AB13 -to dir_izq_n
 set_location_assignment PIN_AB12 -to dir_der
 set_location_assignment PIN_Y11 -to dir_der_n
 
+set_location_assignment PIN_A8 -to LEDR[0]
+set_location_assignment PIN_A9 -to LEDR[1]
+set_location_assignment PIN_A10 -to LEDR[2]
+set_location_assignment PIN_B10 -to LEDR[3]
+set_location_assignment PIN_D13 -to LEDR[4]
+set_location_assignment PIN_C13 -to LEDR[5]
+set_location_assignment PIN_E14 -to LEDR[6]
+set_location_assignment PIN_D14 -to LEDR[7]
+set_location_assignment PIN_A11 -to LEDR[8]
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name VHDL_FILE ultra_diag.vhd
 set_global_assignment -name VHDL_FILE divisor_frec.vhd
 set_global_assignment -name VHDL_FILE verificador.vhd
 set_global_assignment -name VHDL_FILE secuenciador.vhd
@@ -99,13 +111,9 @@ set_global_assignment -name VHDL_FILE comparador.vhd
 set_global_assignment -name VHDL_FILE display_telemetria.vhd
 set_global_assignment -name VHDL_FILE fsm_navegacion.vhd
 set_global_assignment -name BDF_FILE ProyectoVLSI.bdf
-set_location_assignment PIN_A8 -to LEDR[0]
-set_location_assignment PIN_A9 -to LEDR[1]
-set_location_assignment PIN_A10 -to LEDR[2]
-set_location_assignment PIN_B10 -to LEDR[3]
-set_location_assignment PIN_D13 -to LEDR[4]
-set_location_assignment PIN_C13 -to LEDR[5]
-set_location_assignment PIN_E14 -to LEDR[6]
-set_location_assignment PIN_D14 -to LEDR[7]
-set_location_assignment PIN_A11 -to LEDR[8]
+set_location_assignment PIN_AB11 -to trig_d[0]
+set_location_assignment PIN_W11 -to echo_d[0]
+set_location_assignment PIN_AB10 -to trig_d[1]
+set_location_assignment PIN_AA10 -to echo_d[1]
+set_location_assignment PIN_B11 -to LED_DIAG
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

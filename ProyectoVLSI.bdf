@@ -75,7 +75,7 @@ on the Quartus Prime software download page.
 	(input)
 	(rect 312 104 480 120)
 	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
-	(text "luz_in[3..0]" (rect 5 0 57 11)(font "Arial" ))
+	(text "luz_in[3..0]" (rect 5 0 56 11)(font "Arial" ))
 	(pt 168 8)
 	(drawing
 		(line (pt 84 12)(pt 109 12))
@@ -87,6 +87,23 @@ on the Quartus Prime software download page.
 	)
 	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
 	(annotation_block (location)(rect 248 120 312 136))
+)
+(pin
+	(input)
+	(rect 1360 816 1528 832)
+	(text "INPUT" (rect 125 0 153 9)(font "Arial" (font_size 6)))
+	(text "echo_d[1..0]" (rect 5 0 65 11)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 148 16)(font "Arial" (font_size 6)))
+	(annotation_block (location)(rect 1296 832 1360 848))
 )
 (pin
 	(output)
@@ -240,6 +257,40 @@ on the Quartus Prime software download page.
 		(line (pt 78 12)(pt 82 8))
 	)
 	(annotation_block (location)(rect 2192 56 2256 72))
+)
+(pin
+	(output)
+	(rect 1960 808 2136 824)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "LED_DIAG" (rect 90 0 138 11)(font "DejaVu Sans Condensed" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2136 824 2200 840))
+)
+(pin
+	(output)
+	(rect 1968 752 2144 768)
+	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
+	(text "trig_d[1..0]" (rect 90 0 143 11)(font "DejaVu Sans Condensed" ))
+	(pt 0 8)
+	(drawing
+		(line (pt 0 8)(pt 52 8))
+		(line (pt 52 4)(pt 78 4))
+		(line (pt 52 12)(pt 78 12))
+		(line (pt 52 12)(pt 52 4))
+		(line (pt 78 4)(pt 82 8))
+		(line (pt 82 8)(pt 78 12))
+		(line (pt 78 12)(pt 82 8))
+	)
+	(annotation_block (location)(rect 2144 768 2216 784))
 )
 (symbol
 	(rect 88 224 216 304)
@@ -474,231 +525,6 @@ on the Quartus Prime software download page.
 		(rectangle (rect 16 16 184 96))
 	)
 	(annotation_block (parameter)(rect 744 408 936 448))
-)
-(symbol
-	(rect 944 472 1128 616)
-	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
-	(text "inst7" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 12 11)(font "Arial" ))
-		(text "clk" (rect 21 27 33 38)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "rst" (rect 0 0 11 11)(font "Arial" ))
-		(text "rst" (rect 21 43 32 54)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
-		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "start" (rect 0 0 21 11)(font "Arial" ))
-		(text "start" (rect 21 75 42 86)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "echo" (rect 0 0 23 11)(font "Arial" ))
-		(text "echo" (rect 21 91 44 102)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96))
-	)
-	(port
-		(pt 184 32)
-		(output)
-		(text "trig" (rect 0 0 15 11)(font "Arial" ))
-		(text "trig" (rect 151 27 166 38)(font "Arial" ))
-		(line (pt 184 32)(pt 168 32))
-	)
-	(port
-		(pt 184 48)
-		(output)
-		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
-		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
-		(line (pt 184 48)(pt 168 48))
-	)
-	(port
-		(pt 184 64)
-		(output)
-		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
-		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
-		(line (pt 184 64)(pt 168 64)(line_width 3))
-	)
-	(parameter
-		"UMBRAL_US"
-		"870"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"TIMEOUT_US"
-		"38000"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 168 128))
-	)
-	(annotation_block (parameter)(rect 1128 432 1336 472))
-)
-(symbol
-	(rect 944 648 1128 792)
-	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
-	(text "inst8" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 12 11)(font "Arial" ))
-		(text "clk" (rect 21 27 33 38)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "rst" (rect 0 0 11 11)(font "Arial" ))
-		(text "rst" (rect 21 43 32 54)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
-		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "start" (rect 0 0 21 11)(font "Arial" ))
-		(text "start" (rect 21 75 42 86)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "echo" (rect 0 0 23 11)(font "Arial" ))
-		(text "echo" (rect 21 91 44 102)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96))
-	)
-	(port
-		(pt 184 32)
-		(output)
-		(text "trig" (rect 0 0 15 11)(font "Arial" ))
-		(text "trig" (rect 151 27 166 38)(font "Arial" ))
-		(line (pt 184 32)(pt 168 32))
-	)
-	(port
-		(pt 184 48)
-		(output)
-		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
-		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
-		(line (pt 184 48)(pt 168 48))
-	)
-	(port
-		(pt 184 64)
-		(output)
-		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
-		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
-		(line (pt 184 64)(pt 168 64)(line_width 3))
-	)
-	(parameter
-		"UMBRAL_US"
-		"580"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"TIMEOUT_US"
-		"38000"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 168 128))
-	)
-	(annotation_block (parameter)(rect 1128 608 1329 647))
-)
-(symbol
-	(rect 944 832 1128 976)
-	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
-	(text "inst9" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 12 11)(font "Arial" ))
-		(text "clk" (rect 21 27 33 38)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "rst" (rect 0 0 11 11)(font "Arial" ))
-		(text "rst" (rect 21 43 32 54)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
-		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "start" (rect 0 0 21 11)(font "Arial" ))
-		(text "start" (rect 21 75 42 86)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "echo" (rect 0 0 23 11)(font "Arial" ))
-		(text "echo" (rect 21 91 44 102)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96))
-	)
-	(port
-		(pt 184 32)
-		(output)
-		(text "trig" (rect 0 0 15 11)(font "Arial" ))
-		(text "trig" (rect 151 27 166 38)(font "Arial" ))
-		(line (pt 184 32)(pt 168 32))
-	)
-	(port
-		(pt 184 48)
-		(output)
-		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
-		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
-		(line (pt 184 48)(pt 168 48))
-	)
-	(port
-		(pt 184 64)
-		(output)
-		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
-		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
-		(line (pt 184 64)(pt 168 64)(line_width 3))
-	)
-	(parameter
-		"UMBRAL_US"
-		"580"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"TIMEOUT_US"
-		"38000"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 168 128))
-	)
-	(annotation_block (parameter)(rect 1128 792 1329 831))
 )
 (symbol
 	(rect 944 1024 1128 1168)
@@ -1038,112 +864,6 @@ on the Quartus Prime software download page.
 	(annotation_block (parameter)(rect 784 32 970 71))
 )
 (symbol
-	(rect 1192 184 1384 360)
-	(text "fsm_navegacion" (rect 5 0 82 11)(font "Arial" ))
-	(text "inst12" (rect 8 160 36 171)(font "Arial" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 12 11)(font "Arial" ))
-		(text "clk" (rect 21 27 33 38)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "rst" (rect 0 0 11 11)(font "Arial" ))
-		(text "rst" (rect 21 43 32 54)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "tick_ms" (rect 0 0 36 11)(font "Arial" ))
-		(text "tick_ms" (rect 21 59 57 70)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "luz[3..0]" (rect 0 0 37 11)(font "Arial" ))
-		(text "luz[3..0]" (rect 21 75 58 86)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80)(line_width 3))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "obs[3..0]" (rect 0 0 41 11)(font "Arial" ))
-		(text "obs[3..0]" (rect 21 91 62 102)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 3))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "cerca_f" (rect 0 0 35 11)(font "Arial" ))
-		(text "cerca_f" (rect 21 107 56 118)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112))
-	)
-	(port
-		(pt 0 128)
-		(input)
-		(text "atasco" (rect 0 0 31 11)(font "Arial" ))
-		(text "atasco" (rect 21 123 52 134)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128))
-	)
-	(port
-		(pt 192 32)
-		(output)
-		(text "estado[3..0]" (rect 0 0 55 11)(font "Arial" ))
-		(text "estado[3..0]" (rect 125 27 180 38)(font "Arial" ))
-		(line (pt 192 32)(pt 176 32)(line_width 3))
-	)
-	(port
-		(pt 192 48)
-		(output)
-		(text "wd_en" (rect 0 0 31 11)(font "Arial" ))
-		(text "wd_en" (rect 145 43 176 54)(font "Arial" ))
-		(line (pt 192 48)(pt 176 48))
-	)
-	(port
-		(pt 192 64)
-		(output)
-		(text "wd_clr" (rect 0 0 31 11)(font "Arial" ))
-		(text "wd_clr" (rect 145 59 176 70)(font "Arial" ))
-		(line (pt 192 64)(pt 176 64))
-	)
-	(port
-		(pt 192 80)
-		(output)
-		(text "dir_izq" (rect 0 0 31 11)(font "Arial" ))
-		(text "dir_izq" (rect 145 75 176 86)(font "Arial" ))
-		(line (pt 192 80)(pt 176 80))
-	)
-	(port
-		(pt 192 96)
-		(output)
-		(text "dir_der" (rect 0 0 34 11)(font "Arial" ))
-		(text "dir_der" (rect 143 91 177 102)(font "Arial" ))
-		(line (pt 192 96)(pt 176 96))
-	)
-	(port
-		(pt 192 112)
-		(output)
-		(text "duty_izq[7..0]" (rect 0 0 63 11)(font "Arial" ))
-		(text "duty_izq[7..0]" (rect 118 107 181 118)(font "Arial" ))
-		(line (pt 192 112)(pt 176 112)(line_width 3))
-	)
-	(port
-		(pt 192 128)
-		(output)
-		(text "duty_der[7..0]" (rect 0 0 64 11)(font "Arial" ))
-		(text "duty_der[7..0]" (rect 117 123 181 134)(font "Arial" ))
-		(line (pt 192 128)(pt 176 128)(line_width 3))
-	)
-	(drawing
-		(rectangle (rect 16 16 176 160))
-	)
-)
-(symbol
 	(rect 1240 72 1288 104)
 	(text "NOT" (rect 1 0 21 9)(font "Arial" (font_size 6)))
 	(text "inst17" (rect 3 21 33 32)(font "DejaVu Sans Condensed" ))
@@ -1217,6 +937,429 @@ on the Quartus Prime software download page.
 		(line (pt 13 25)(pt 31 16))
 		(circle (rect 31 12 39 20))
 	)
+)
+(symbol
+	(rect 944 472 1128 616)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst7" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"720"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 432 1329 471))
+)
+(symbol
+	(rect 944 648 1128 792)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst8" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"720"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 608 1329 647))
+)
+(symbol
+	(rect 944 832 1128 976)
+	(text "ultrasonico" (rect 5 0 56 11)(font "Arial" ))
+	(text "inst9" (rect 8 128 31 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "start" (rect 0 0 21 11)(font "Arial" ))
+		(text "start" (rect 21 75 42 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo" (rect 0 0 23 11)(font "Arial" ))
+		(text "echo" (rect 21 91 44 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 184 32)
+		(output)
+		(text "trig" (rect 0 0 15 11)(font "Arial" ))
+		(text "trig" (rect 151 27 166 38)(font "Arial" ))
+		(line (pt 184 32)(pt 168 32))
+	)
+	(port
+		(pt 184 48)
+		(output)
+		(text "alerta" (rect 0 0 27 11)(font "Arial" ))
+		(text "alerta" (rect 141 43 168 54)(font "Arial" ))
+		(line (pt 184 48)(pt 168 48))
+	)
+	(port
+		(pt 184 64)
+		(output)
+		(text "dist_us[15..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "dist_us[15..0]" (rect 110 59 173 70)(font "Arial" ))
+		(line (pt 184 64)(pt 168 64)(line_width 3))
+	)
+	(parameter
+		"UMBRAL_US"
+		"720"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"38000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 168 128))
+	)
+	(annotation_block (parameter)(rect 1128 792 1329 831))
+)
+(symbol
+	(rect 1192 184 1392 360)
+	(text "fsm_navegacion" (rect 5 0 82 11)(font "Arial" ))
+	(text "inst12" (rect 8 160 36 171)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_ms" (rect 0 0 36 11)(font "Arial" ))
+		(text "tick_ms" (rect 21 59 57 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "luz[3..0]" (rect 0 0 37 11)(font "Arial" ))
+		(text "luz[3..0]" (rect 21 75 58 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "obs[3..0]" (rect 0 0 41 11)(font "Arial" ))
+		(text "obs[3..0]" (rect 21 91 62 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "obs_d[1..0]" (rect 0 0 53 11)(font "Arial" ))
+		(text "obs_d[1..0]" (rect 21 107 74 118)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 3))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "cerca_f" (rect 0 0 35 11)(font "Arial" ))
+		(text "cerca_f" (rect 21 123 56 134)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "atasco" (rect 0 0 31 11)(font "Arial" ))
+		(text "atasco" (rect 21 139 52 150)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144))
+	)
+	(port
+		(pt 200 32)
+		(output)
+		(text "estado[3..0]" (rect 0 0 55 11)(font "Arial" ))
+		(text "estado[3..0]" (rect 133 27 179 38)(font "Arial" ))
+		(line (pt 200 32)(pt 184 32)(line_width 3))
+	)
+	(port
+		(pt 200 48)
+		(output)
+		(text "wd_en" (rect 0 0 31 11)(font "Arial" ))
+		(text "wd_en" (rect 153 43 179 54)(font "Arial" ))
+		(line (pt 200 48)(pt 184 48))
+	)
+	(port
+		(pt 200 64)
+		(output)
+		(text "wd_clr" (rect 0 0 31 11)(font "Arial" ))
+		(text "wd_clr" (rect 153 59 179 70)(font "Arial" ))
+		(line (pt 200 64)(pt 184 64))
+	)
+	(port
+		(pt 200 80)
+		(output)
+		(text "dir_izq" (rect 0 0 31 11)(font "Arial" ))
+		(text "dir_izq" (rect 153 75 179 86)(font "Arial" ))
+		(line (pt 200 80)(pt 184 80))
+	)
+	(port
+		(pt 200 96)
+		(output)
+		(text "dir_der" (rect 0 0 34 11)(font "Arial" ))
+		(text "dir_der" (rect 151 91 179 102)(font "Arial" ))
+		(line (pt 200 96)(pt 184 96))
+	)
+	(port
+		(pt 200 112)
+		(output)
+		(text "duty_izq[7..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "duty_izq[7..0]" (rect 126 107 179 118)(font "Arial" ))
+		(line (pt 200 112)(pt 184 112)(line_width 3))
+	)
+	(port
+		(pt 200 128)
+		(output)
+		(text "duty_der[7..0]" (rect 0 0 64 11)(font "Arial" ))
+		(text "duty_der[7..0]" (rect 125 123 179 134)(font "Arial" ))
+		(line (pt 200 128)(pt 184 128)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 184 160))
+	)
+)
+(symbol
+	(rect 1656 728 1848 872)
+	(text "ultra_diag" (rect 5 0 52 11)(font "Arial" ))
+	(text "inst19" (rect 8 128 38 139)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "tick_us" (rect 0 0 33 11)(font "Arial" ))
+		(text "tick_us" (rect 21 59 54 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "tick_ms" (rect 0 0 36 11)(font "Arial" ))
+		(text "tick_ms" (rect 21 75 57 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "echo_d[1..0]" (rect 0 0 59 11)(font "Arial" ))
+		(text "echo_d[1..0]" (rect 21 91 80 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 192 32)
+		(output)
+		(text "trig_d[1..0]" (rect 0 0 50 11)(font "Arial" ))
+		(text "trig_d[1..0]" (rect 129 27 179 38)(font "Arial" ))
+		(line (pt 192 32)(pt 176 32)(line_width 3))
+	)
+	(port
+		(pt 192 48)
+		(output)
+		(text "obs_d[1..0]" (rect 0 0 53 11)(font "Arial" ))
+		(text "obs_d[1..0]" (rect 127 43 180 54)(font "Arial" ))
+		(line (pt 192 48)(pt 176 48)(line_width 3))
+	)
+	(port
+		(pt 192 64)
+		(output)
+		(text "alerta_diag" (rect 0 0 53 11)(font "Arial" ))
+		(text "alerta_diag" (rect 127 59 180 70)(font "Arial" ))
+		(line (pt 192 64)(pt 176 64))
+	)
+	(parameter
+		"UMBRAL_US"
+		"580"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"TIMEOUT_US"
+		"3000"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"PERIODO_MS"
+		"60"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DESFASE_MS"
+		"45"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 176 128))
+	)
+	(annotation_block (parameter)(rect 1848 656 2048 728))
 )
 (connector
 	(text "clk" (rect -54 -96 -40 -85)(font "DejaVu Sans Condensed" ))
@@ -1609,7 +1752,6 @@ on the Quartus Prime software download page.
 	(pt 1168 128)
 )
 (connector
-	(text "<<__$DEF_ALIAS97>>" (rect -46 -48 64 -37)(font "DejaVu Sans Condensed" )(invisible))
 	(pt -48 -32)
 	(pt -8 -32)
 )
@@ -1660,58 +1802,10 @@ on the Quartus Prime software download page.
 	(bus)
 )
 (connector
-	(text "estado[3..0]" (rect 1394 200 1453 211)(font "DejaVu Sans Condensed" ))
-	(pt 1384 216)
-	(pt 1464 216)
-	(bus)
-)
-(connector
-	(text "wd_en" (rect 1394 216 1424 227)(font "DejaVu Sans Condensed" ))
-	(pt 1384 232)
-	(pt 1448 232)
-)
-(connector
-	(text "wd_clr" (rect 1394 232 1424 243)(font "DejaVu Sans Condensed" ))
-	(pt 1384 248)
-	(pt 1456 248)
-)
-(connector
-	(text "duty_izq[7..0]" (rect 1394 280 1460 291)(font "DejaVu Sans Condensed" ))
-	(pt 1384 296)
-	(pt 1464 296)
-	(bus)
-)
-(connector
-	(text "duty_der[7..0]" (rect 1394 296 1462 307)(font "DejaVu Sans Condensed" ))
-	(pt 1384 312)
-	(pt 1464 312)
-	(bus)
-)
-(connector
 	(text "obs[3..0]" (rect 1106 264 1149 275)(font "DejaVu Sans Condensed" ))
 	(pt 1192 280)
 	(pt 1096 280)
 	(bus)
-)
-(connector
-	(text "cerca_f" (rect 1114 280 1149 291)(font "DejaVu Sans Condensed" ))
-	(pt 1104 296)
-	(pt 1192 296)
-)
-(connector
-	(text "atasco" (rect 1106 296 1137 307)(font "DejaVu Sans Condensed" ))
-	(pt 1192 312)
-	(pt 1096 312)
-)
-(connector
-	(text "dir_izq" (rect 1410 248 1441 259)(font "DejaVu Sans Condensed" ))
-	(pt 1384 264)
-	(pt 1472 264)
-)
-(connector
-	(text "dir_der" (rect 1394 264 1428 275)(font "DejaVu Sans Condensed" ))
-	(pt 1472 280)
-	(pt 1384 280)
 )
 (connector
 	(pt 2016 16)
@@ -1744,3 +1838,150 @@ on the Quartus Prime software download page.
 	(pt 944 568)
 	(pt 880 568)
 )
+(connector
+	(pt 1384 216)
+	(pt 1392 216)
+	(bus)
+)
+(connector
+	(text "estado[3..0]" (rect 1394 200 1453 211)(font "DejaVu Sans Condensed" ))
+	(pt 1392 216)
+	(pt 1464 216)
+	(bus)
+)
+(connector
+	(pt 1384 232)
+	(pt 1392 232)
+)
+(connector
+	(text "wd_en" (rect 1394 216 1424 227)(font "DejaVu Sans Condensed" ))
+	(pt 1392 232)
+	(pt 1448 232)
+)
+(connector
+	(pt 1384 248)
+	(pt 1392 248)
+)
+(connector
+	(text "wd_clr" (rect 1394 232 1424 243)(font "DejaVu Sans Condensed" ))
+	(pt 1392 248)
+	(pt 1456 248)
+)
+(connector
+	(pt 1384 296)
+	(pt 1392 296)
+	(bus)
+)
+(connector
+	(text "duty_izq[7..0]" (rect 1394 280 1460 291)(font "DejaVu Sans Condensed" ))
+	(pt 1392 296)
+	(pt 1464 296)
+	(bus)
+)
+(connector
+	(pt 1384 312)
+	(pt 1392 312)
+	(bus)
+)
+(connector
+	(text "duty_der[7..0]" (rect 1394 296 1462 307)(font "DejaVu Sans Condensed" ))
+	(pt 1392 312)
+	(pt 1464 312)
+	(bus)
+)
+(connector
+	(pt 1384 264)
+	(pt 1392 264)
+)
+(connector
+	(text "dir_izq" (rect 1410 248 1441 259)(font "DejaVu Sans Condensed" ))
+	(pt 1392 264)
+	(pt 1472 264)
+)
+(connector
+	(pt 1472 280)
+	(pt 1392 280)
+)
+(connector
+	(text "dir_der" (rect 1394 264 1428 275)(font "DejaVu Sans Condensed" ))
+	(pt 1392 280)
+	(pt 1384 280)
+)
+(connector
+	(text "atasco" (rect 1114 312 1145 323)(font "DejaVu Sans Condensed" ))
+	(pt 1192 328)
+	(pt 1104 328)
+)
+(connector
+	(text "cerca_f" (rect 1106 296 1141 307)(font "DejaVu Sans Condensed" ))
+	(pt 1192 312)
+	(pt 1096 312)
+)
+(connector
+	(text "obs_d[1..0]" (rect 1090 280 1144 291)(font "DejaVu Sans Condensed" ))
+	(pt 1192 296)
+	(pt 1080 296)
+	(bus)
+)
+(connector
+	(text "clk" (rect 1610 744 1624 755)(font "DejaVu Sans Condensed" ))
+	(pt 1656 760)
+	(pt 1600 760)
+)
+(connector
+	(text "rst" (rect 1602 760 1614 771)(font "DejaVu Sans Condensed" ))
+	(pt 1656 776)
+	(pt 1592 776)
+)
+(connector
+	(text "tick_us" (rect 1578 776 1611 787)(font "DejaVu Sans Condensed" ))
+	(pt 1656 792)
+	(pt 1568 792)
+)
+(connector
+	(text "tick_ms" (rect 1586 792 1622 803)(font "DejaVu Sans Condensed" ))
+	(pt 1656 808)
+	(pt 1576 808)
+)
+(connector
+	(text "echo_d[1..0]" (rect 1578 808 1638 819)(font "DejaVu Sans Condensed" ))
+	(pt 1528 824)
+	(pt 1656 824)
+	(bus)
+)
+(connector
+	(text "obs_d[1..0]" (rect 1858 760 1912 771)(font "DejaVu Sans Condensed" ))
+	(pt 1968 776)
+	(pt 1848 776)
+	(bus)
+)
+(connector
+	(pt 1968 776)
+	(pt 1968 784)
+	(bus)
+)
+(connector
+	(text "trig_d[1..0]" (rect 1858 744 1911 755)(font "DejaVu Sans Condensed" ))
+	(pt 1968 760)
+	(pt 1848 760)
+	(bus)
+)
+(connector
+	(pt 1848 792)
+	(pt 1904 792)
+)
+(connector
+	(pt 1960 816)
+	(pt 1904 816)
+)
+(connector
+	(pt 1904 816)
+	(pt 1904 792)
+)
+(junction (pt 1392 216))
+(junction (pt 1392 232))
+(junction (pt 1392 248))
+(junction (pt 1392 296))
+(junction (pt 1392 312))
+(junction (pt 1392 264))
+(junction (pt 1392 280))
